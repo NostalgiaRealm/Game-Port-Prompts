@@ -67,6 +67,12 @@ Investigate controller vibration in the original game and console releases of th
 
 On first viewing and replay, one press of E, Square (Xbox X, standard gamepad button 2) or one tap anywhere on the game surface should skip exactly one dialogue line, intro or cutscene. Consume the release and any synthetic click. End audio and subtitles cleanly, apply required events once and preserve player choices.
 
+For games with skippable content, add a localized “Show skip button” toggle to the settings cogwheel. Default it on and remember the choice across launches. Display the button only when skipping is available. Turning it off hides the button and removes its hit area. Keep E, Square and one-tap skipping active.
+
+In 2D and 3D, F9 hides every on-screen element added by the port, including the mute button, settings cogwheel and panel, skip button, FPS counter, touch controls, hints and notifications. Keep the original HUD, menus and subtitles visible as the game intends. Preserve audio, mute state, gameplay and saved preferences. A second press restores only the overlays enabled for the current scene and input mode. Ignore key repeat and consume the press and release. Keep any displaced game action accessible.
+
+Test E with the skip button hidden by its setting, F9 and both together. Check Square and one tap too. Verify that hidden controls release focus and stop intercepting input. Change scenes while overlays are hidden, restore them with F9 and check saved choices after relaunch. Provide and test a way to restore overlays by touch and controller without a visible control or accidental skip.
+
 If the game prints, check the browser or system print dialog, document layout, cancellation, retry and return to play.
 
 Record every difference in `docs/functional-parity.md` with the edition, platform, reproduction steps, expected and observed behavior, impact and evidence. Include deliberate changes and inherited bugs. When authorized to fix defects, correct every one found, including crashes, deadlocks and softlocks. Preserve intended mechanics. Add a regression check, replay through the next milestone and verify save and reload where applicable. Keep unresolved issues open.
@@ -80,9 +86,9 @@ Group the port’s added controls in one localized in-game cogwheel menu.
 - Offer Auto/native and preset rendering resolutions. Auto uses the viewport’s CSS size times the device pixel ratio once. For presets, derive width from the chosen height and current aspect ratio.
 - Scale both scene dimensions from 0.25× to 5× in 0.25× steps, defaulting to 1×. Downsample above native. Keep text, HUD and hit areas independent of scene scale.
 - Offer independent MSAA Off, 2×, 4× and 8×. Show actual resolution, scale and sample count. Explain unsupported combinations and preserve the last working setup on allocation failure.
-- Include “Show FPS counter”, off by default. Display the measured frame rate clear of controls. F9 hides or restores only the cogwheel once per press. Ignore key repeat and prevent stray input. Keep settings reachable by touch and controller.
+- Include “Show FPS counter”, off by default. Display the measured frame rate clear of controls when enabled and overlays are visible. Keep settings reachable by touch and controller.
 
-Apply and remember choices immediately. Test 0.25×, 0.75×, 1×, 2× and 5×, every supported MSAA level, hardware limits and relaunch. Check that the enabled counter updates even with the cogwheel hidden and that hidden controls release their hit areas.
+Apply and remember choices immediately. Test 0.25×, 0.75×, 1×, 2× and 5×, every supported MSAA level, hardware limits and relaunch. Check that the counter updates while visible, disappears with F9 and returns only if enabled.
 
 ## Verify real play and memory use
 

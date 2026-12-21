@@ -50,7 +50,7 @@ export function compose(rules, options) {
       sections.push("Include offline personal builds for Windows, Linux and macOS. Require a visible first frame before input on cold and saved-profile Wine launches, with native Windows evidence recorded separately.");
     }
     if (graphics !== "flat") {
-      sections.push("For 3D gameplay, include responsive framing, a 0.25×–5× render scale in 0.25× steps, MSAA Off/2×/4×/8×, and a Show FPS counter toggle in the settings cogwheel. F9 toggles the cogwheel independently.");
+      sections.push("For 3D gameplay, include responsive framing, a 0.25×–5× render scale in 0.25× steps, MSAA Off/2×/4×/8×, and a Show FPS counter toggle in the settings cogwheel.");
     }
     return sections.join("\n\n");
   }
@@ -67,7 +67,7 @@ export function compose(rules, options) {
     sections.push(rules.graphics.replace("## Check 3D rendering and in-game settings", "## For 3D gameplay only, check rendering and in-game settings"));
   }
   if (graphics !== "three") {
-    sections.push("For 2D gameplay, keep fixed-aspect artwork proportional and hit areas aligned after resizing. If there is a graphics cogwheel, include Show FPS counter, off by default. Remember its state separately from F9 cogwheel visibility.");
+    sections.push("For 2D gameplay, keep fixed-aspect artwork proportional and hit areas aligned after resizing. If there is a graphics cogwheel, include Show FPS counter, off by default. Preserve its saved setting when F9 hides all overlays added by the port.");
   }
   sections.push(rules.testing, rules.web);
   if (desktop) sections.push(rules.desktop);

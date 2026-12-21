@@ -35,6 +35,8 @@ Cover playable builds, graphics, touch controls, language switching, input, audi
 
 Include a gzip plan for startup and later loads. Identify code and whole-file assets likely to benefit, any archives or media that need original byte offsets, and how to compare transfer sizes, load times and decoding costs.
 
+For 2D and 3D games, specify that F9 hides every on-screen element added by the port, including mute, settings, skip, FPS and touch controls. Preserve the original HUD and audio. A second press restores only currently applicable overlays allowed by the player’s settings. For skippable content, include a saved “Show skip button” toggle in the settings cogwheel, on by default. Require a check that E, Square and one tap still skip when the button is hidden by the setting, F9 or both.
+
 Return the findings, a ready-to-paste brief, and a one-line goal for an implementation agent. End after delivering the plan. Leave the game and project files untouched.
 
 Include the clean source build, independent static hosting and a real gameplay check in the brief. Cover browser cache upgrades, slow Android loading and a 30 FPS target at 800×360 CSS pixels, DPR 2 and 8× CPU slowdown. Plan one complete representative activity with save and relaunch, a heap growth check and brief checks of other reachable content.
