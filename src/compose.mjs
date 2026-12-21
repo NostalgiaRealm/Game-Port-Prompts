@@ -59,9 +59,9 @@ export function compose(rules, options) {
   if (task === "build") {
     sections.push(rules.editions, rules.recovery);
   } else {
-    sections.push("Check every included language from the chooser where available. Switch editions and check text, speech, movies and saves. Compare documented language coverage with the packages.");
+    sections.push("Compare documented language coverage with the packages.");
   }
-  sections.push(rules.play);
+  sections.push(rules.chooser, rules.play);
   if (graphics === "three") sections.push(rules.graphics);
   if (graphics === "auto") {
     sections.push(rules.graphics.replace("## Check 3D rendering and in-game settings", "## For 3D gameplay only, check rendering and in-game settings"));

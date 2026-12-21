@@ -43,7 +43,7 @@ Make explicitly requested long runs resumable, with status, pause, resume and re
 
 Inventory the original releases, patches, language packs and multilingual installers. Identify missing versions and use only files I supplied or sources I explicitly authorized. Keep source media read-only. Work from copies and record which files take precedence for each edition. Respect provider limits and stop on access refusals.
 
-Offer all supported languages in one build, with a chooser before play and a way to switch later. Preserve regional logic, fonts, text, voice, movies, timing and compatible save behavior. Smoke-test each edition and switch between them.
+Offer all supported languages in one build. Preserve regional logic, fonts, text, voice, movies, timing and compatible save behavior. For multilingual games, record the assets used for the chooser and keep its initial download small. Load the selected edition’s data on demand.
 
 Compare unpacked files and ranges within archives. Identify shared content by hash, keep one copy, and map each edition to its resources. Verify the reconstructed files and measure size savings. Tune compression for startup time, memory and decoding cost. Preserve audio loops, image quality and original data where exact bytes matter.
 
@@ -56,6 +56,14 @@ For native x86, use the A2 Racer 4 approach. Pin a compatible compiler revision 
 Run the compiled code live. Preserve the game’s own script runtime and authored data. Reserve CPU emulation for reference comparisons. Early in development, trace real input through original logic to a visible or audible result. Check distinct frames and game time under CPU slowdown.
 
 Archive useful game-specific tools with their source, dependencies, tested sample command and expected output. Keep shared utilities in one place and record their versions.
+
+## Make language selection part of the game
+
+When the port offers multiple languages, give players a playful choice before they start. In [Laura’s Happy Adventures](https://github.com/NostalgiaRealm/Lauras-Happy-Adventures/blob/v1.1.2/evidence/checks/v1.1.2/editions/en-GB/chooser.jpg), Laura presents a chalkboard with selectable language names. Find a scene or object in this game’s own artwork that suits the same purpose. In a racing game, players might choose a direction sign that lights up on focus. Match the original lettering, colors and selection feedback. A generic dialog or drop-down alone fails this check.
+
+Give each language a direct, accessible control labeled in its own language. Distinguish regional editions in text. Keep choices easy to read and let players switch later without losing progress. Skip the chooser when only one language is available.
+
+Compare the rendered chooser with an original game screen. Capture desktop and phone layouts in portrait and landscape. Check long names, visible focus, touch targets, rotation and selection with mouse, keyboard, touch and supported controllers. Launch each language, switch back and verify the edition’s text, speech, movies and saves.
 
 ## Check how the game plays
 
