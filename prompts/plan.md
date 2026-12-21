@@ -6,4 +6,6 @@ Write a game-specific implementation prompt in your reply. Include the exact inp
 
 Cover playable builds, graphics, touch controls, language switching, input, audio, saves, memory headroom, performance and a focused test plan. Check the original and console counterparts for controller vibration. If any version supports it, include rumble and physical controller checks in the brief. Choose a representative level or activity, what to smoke-test and the actual evidence of success. Keep the work local until a release is separately authorized.
 
+Include a gzip plan for startup and later loads. Identify code and whole-file assets likely to benefit, any archives or media that need original byte offsets, and how to compare transfer sizes, load times and decoding costs.
+
 Return the findings, a ready-to-paste brief, and a one-line goal for an implementation agent. End after delivering the plan. Leave the game and project files untouched.

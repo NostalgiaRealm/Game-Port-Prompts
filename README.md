@@ -38,6 +38,7 @@ You can also ask the agent to read the saved file and work through it as a check
 - **Research and reuse.** Search alternate titles and existing ports, including Nostalgia Realm’s GitHub and GitLab projects. Check compatible tools, script readers and controls before writing replacements. [Reference projects](REFERENCES.md)
 - **Original game behavior.** Use games and material you own or have permission to work with. Inventory supplied editions, recover the original program first, and prefer build-time translation to WebAssembly for native x86. Verify real gameplay early.
 - **Player experience.** Include language switching, touch controls, skippable dialogue, printing when supported, controller vibration from the original or a console counterpart, and responsive graphics settings for 3D games.
+- **Loading speed.** Use gzip where it helps startup or scene changes. Check compressed and uncompressed responses, measure the effect on slower devices and keep seeking in archives and video working.
 - **Evidence.** Finish one representative activity, save and relaunch, briefly check other reachable content, measure memory and mobile performance, and document differences. Record what you could actually verify.
 - **Reproducible builds.** Document a clean checkout, self-hosting and offline desktop builds where selected. Exercise returning players, open tabs and Windows startup under Wine.
 
