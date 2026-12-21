@@ -1,0 +1,38 @@
+# Research Willow’s Workshop (1997, Windows)
+
+- Project folder — ports/workshop/
+- Original game files — original/Workshop Disc/
+- Targets — Browser only
+- Graphics — 2D. Preserve the authored proportions and map pointer input to the visible play area.
+
+## Project details
+
+Identify the script format and check whether Print sends the picture to the system printer. Use the postcard activity for the first check.
+
+## Goal and scope
+
+Research only. Return a plan and a ready-to-use prompt. Do not start a build, modify files, run the game or publish anything.
+
+Use one active goal for this assignment if supported. Check for an existing matching goal first. Otherwise track the same outcome with a checklist. Continue through recoverable failures and verify the requested outcome. If a necessary input is missing, name it and continue any independent work.
+
+## Find existing work first
+
+Identify the game, engine, platform, editions and alternate titles from the supplied material. Search public repositories and project pages under the original and localized titles. Tell me promptly about any existing port, including partial work. Link to it, explain what it supports, what is missing and which parts can be reused. Before starting a substantially duplicate implementation, ask which path to take. Honor any choice I have already made. Continue research and testing within the selected scope.
+
+Search Nostalgia Realm’s public ports on both [GitHub](https://github.com/NostalgiaRealm?tab=repositories) and [GitLab](https://gitlab.com/Nostalgia_Realm). Check current branches and tags. Count mirrors of the same revision once. Look beyond title matches for related engines, formats and features. Inspect actual files in promising projects and any local ports I provide. If a host is unavailable, record the gap and use accessible sources.
+
+Look for script and bytecode readers, unpackers, converters, compiler stages, touch buttons, input handlers and tests. Identify the exact source files, revision, reuse terms and a small compatibility check. Prefer adapting a working tool to starting from scratch. Preserve credits.
+
+For examples, see the [A2 Racer 4 compiler](https://github.com/NostalgiaRealm/A2-Racer-4/tree/main/tools/recomp), [its touch controls](https://github.com/NostalgiaRealm/A2-Racer-4/blob/main/source/input/touch.js) and [Robot Spot’s Win16 loader](https://github.com/NostalgiaRealm/Zoeken-naar-Robot-Spot/blob/main/tools/recomp/loader16.py). Check compatibility with this game before choosing an approach.
+
+## Prepare the handoff
+
+Inspect the supplied files read-only. Identify the launcher, actual game modules, data, scripts, languages and patches. Separate verified findings from assumptions. Where a detail is unknown, give a concrete way to find it. If files are unavailable, base the preliminary report on public evidence and list what still needs the files.
+
+Write a game-specific implementation prompt in your reply. Include the exact input and output locations, likely reusable code and tools, a test of their compatibility and the first technical risk to resolve. Plan a complete indexed decompilation before implementing the port. For native x86, prioritize build-time translation to WebAssembly, with translated game logic running live. Identify the original script runtime where applicable.
+
+Cover playable builds, graphics, touch controls, language switching, input, audio, saves, memory headroom, performance and a focused test plan. Check the original and console counterparts for controller vibration. If any version supports it, include rumble and physical controller checks in the brief. Choose a representative level or activity, what to smoke-test and the actual evidence of success. Keep the work local until a release is separately authorized.
+
+Return the findings, a ready-to-paste brief, and a one-line goal for an implementation agent. End after delivering the plan. Leave the game and project files untouched.
+
+Include the clean source build, independent static hosting and a real gameplay check in the brief. Cover browser cache upgrades, slow Android loading and a 30 FPS target at 800×360 CSS pixels, DPR 2 and 8× CPU slowdown. Plan one complete representative activity with save and relaunch, a heap growth check and brief checks of other reachable content.

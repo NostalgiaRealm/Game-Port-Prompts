@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+  <title>Game Port Prompts · Nostalgia Realm</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #1a2037;
+  --quiet: #5b6277;
+  --accent: #5740c6;
+  --line: #d7d9e5;
+  --panel: #192039;
+  --mint: #85eed2;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: #f5f5fb;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(#dcdde9 .8px, transparent 1px) 0 0/19px 19px;
+}
+.wrap { width: min(1110px, 92%); margin: 0 auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+.bar, .brand, nav, .line, .primary { display: flex; align-items: center }
+.bar, .line { justify-content: space-between; gap: 12px }
+.bar { min-height: 67px }
+.brand { font-size: 17px; font-weight: 780; letter-spacing: -.5px; gap: 12px }
+.pad {
+  position: relative; width: 36px; height: 24px;
+  background: var(--accent);
+  clip-path: polygon(0 26%, 9% 26%, 9% 12%, 18% 12%, 18% 0, 82% 0, 82% 12%, 91% 12%, 91% 26%, 100% 26%, 100% 100%, 80% 100%, 80% 87%, 72% 87%, 72% 75%, 28% 75%, 28% 87%, 20% 87%, 20% 100%, 0 100%);
+}
+.pad::before, .pad::after, .pad i { position: absolute; content: ""; background: white }
+.pad::before { width: 10px; height: 3px; left: 6px; top: 9px }
+.pad::after { width: 3px; height: 10px; left: 9.5px; top: 5.5px }
+.pad i { width: 4px; height: 4px; top: 7px; right: 6px; background: #fff3a8; box-shadow: -5px 4px #a0f8e4 }
+nav { gap: 28px }
+a, button { color: inherit; font: inherit; font-size: 14px; font-weight: 650; text-decoration: none }
+button { border: 0; padding: 0; background: none; cursor: pointer }
+nav a:hover, nav button:hover, .link:hover, .footer button:hover { text-decoration: underline; text-underline-offset: 3px }
+button:focus-visible, a:focus-visible, #output:focus-visible { outline: 3px solid #9580ff; outline-offset: 3px }
+.intro { margin: 36px 0 26px }
+h1, h2, p, pre { margin: 0 }
+h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.15; font-weight: 800; letter-spacing: -.052em }
+.intro p { margin-top: 9px; color: #4a5169; font-size: clamp(15px, 1.5vw, 17px) }
+.layout { display: grid; grid-template-columns: minmax(365px, .92fr) minmax(408px, 1.13fr); gap: 24px }
+.card { border: 1px solid var(--line); background: white; border-radius: 17px; box-shadow: 0 5px 14px #2c346109 }
+form { display: grid; gap: 16px; padding: 24px 26px 18px }
+h2 { font-size: 20px; letter-spacing: -.5px }
+.link, .preview-link { color: var(--accent) }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0 }
+label, legend { display: block; padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 650 }
+.choices { display: flex; gap: 4px; padding: 4px; background: #f1f0f8; border-radius: 11px }
+.choices label { position: relative; flex: 1; cursor: pointer; margin: 0 }
+.choices input { position: absolute; opacity: 0; inset: 0; width: 100%; margin: 0; cursor: pointer }
+.choices span { display: block; padding: 9px 0; color: #4c5265; border-radius: 8px; text-align: center; white-space: nowrap }
+.choices input:checked + span { background: var(--accent); color: white; box-shadow: 0 2px 6px #39269a29 }
+.choices input:focus-visible + span { outline: 3px solid #988afa; outline-offset: 2px }
+.choices input:hover:not(:checked) + span { color: var(--accent); background: #e6e3f7 }
+.hint, .optional, .local { color: var(--quiet); font-size: 13px; font-weight: 400 }
+.hint { margin-top: 5px }
+.optional { float: right }
+input:not([type=radio]), select, textarea {
+  width: 100%; border: 1px solid #cdd1e0; border-radius: 8px; background: white; padding: 10px 12px;
+  display: block; font: inherit; font-size: 15px; color: var(--ink); min-width: 0;
+}
+input:focus, textarea:focus, select:focus { outline: 2px solid #755bec; outline-offset: 1px }
+::placeholder { color: #767d92; opacity: 1 }
+select { padding-right: 4px; min-height: 44px }
+textarea { resize: vertical; min-height: 68px }
+.pair { display: grid; grid-template-columns: 1fr 1.05fr; gap: 14px }
+.pair > div { min-width: 0 }
+.preview-link { display: none }
+.bottom { min-height: 24px }
+#clear { color: var(--quiet); font-size: 13px }
+#preview {
+  display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  color: #e0e5f7; border-color: #222b46; background: var(--panel); scroll-margin-top: 12px;
+}
+#preview .line { padding: 17px 22px; background: #222b47 }
+#preview-title { color: #f4f4ff; font: 600 15px ui-monospace, monospace; letter-spacing: -.25px }
+.terminal { color: var(--mint); font-weight: 800; padding-right: 5px }
+.primary { padding: 11px 16px; border-radius: 9px; background: var(--mint); color: #12282a; gap: 9px; font-weight: 720; white-space: nowrap }
+.primary:hover { background: #b0fbe7 }
+.copy-icon { display: inline-block; position: relative; height: 13px; width: 11px; border-radius: 2px; border: 1.7px solid currentColor; margin: 3px 0 0 3px }
+.copy-icon::before { content:""; position: absolute; inset: -5px 2px 2px -5px; border: 1.7px solid currentColor; border-radius: 2px; border-bottom: 0; border-right: 0 }
+#output {
+  flex: 1 1 0; height: 0; min-height: 350px; overflow-y: auto;
+  font: 14px/1.65 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  white-space: pre-wrap; overflow-wrap: anywhere; padding: 22px 24px 30px;
+  scrollbar-color: #586381 var(--panel);
+}
+#output:focus-visible { outline-offset: -3px }
+#output strong { color: var(--mint); font-size: 15px }
+#output .first { color: #fff2bf; font-size: 17px }
+#output ::selection, #output::selection { color: white; background: #5940bf }
+#preview .footer { padding: 13px 22px; font-size: 13px; color: #bdc5de }
+.footer button { color: white }
+.footer button span { color: var(--mint); font-size: 18px; margin-right: 4px }
+.local { text-align: center; padding: 21px 0 32px }
+dialog { width: min(510px, 92vw); color: var(--ink); border: 0; border-radius: 16px; padding: 24px 28px }
+dialog::backdrop { background: #16133488 }
+dialog ol { padding-left: 22px }
+dialog li { margin-bottom: 10px }
+dialog h3 { font-size: 17px; margin-bottom: 8px }
+#close { line-height: 1; font-size: 26px; padding: 4px }
+dialog pre { font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; background: #f1f0f8; padding: 12px; margin: 12px 0; border-radius: 8px }
+#message { display: none; background: #26204f; color: white; padding: 12px 18px; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); border-radius: 10px; width: max-content; max-width: 90%; font-size: 14px }
+#message.active { display: block }
+@media (max-width: 900px) {
+  .wrap { max-width: 640px }
+  .layout { grid-template-columns: 1fr; gap: 18px }
+  .intro { margin: 24px 0 }
+  #preview { height: min(680px, 80vh); min-height: 440px }
+  #output { min-height: 0 }
+  .preview-link { display: inline }
+  input:not([type=radio]), select, textarea { font-size: 16px }
+}
+@media (max-width: 550px) {
+  .bar { min-height: 58px }
+  .brand { gap: 8px; font-size: 15px }
+  .pad { transform: scale(.85); margin: 0 -3px }
+  nav { gap: 13px }
+  nav a, nav button, .link { font-size: 13px }
+  form { padding: 18px 16px 14px; gap: 14px }
+  h2 { font-size: 18px }
+  #preview .line, #preview .footer { padding: 14px }
+  #output { font-size: 13px; padding: 18px }
+  #preview-title, .primary, .choices span { font-size: 13px }
+  .primary { padding: 10px 12px }
+  .pair { grid-template-columns: 1fr; gap: 14px }
+  .terminal { display: none }
+}
+@media (max-width: 365px) {
+  .brand { font-size: 14px }
+  nav { gap: 10px }
+  .copy-icon, .pad { display: none }
+  .choices span { font-size: 12px }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><span class="pad" aria-hidden="true"><i></i></span>Nostalgia Realm</div>
+      <nav aria-label="Resources">
+        <button id="guide" type="button">How to use</button>
+        <a href="https://github.com/NostalgiaRealm/Game-Port-Prompts" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Game Port Prompts</h1>
+      <p>Describe your game, then copy the prompt into Codex, Claude Code or another coding agent.</p>
+    </div>
+    <div class="layout">
+      <form id="options" class="card">
+        <div class="line">
+          <h2>Project details</h2>
+          <button type="button" class="link" id="sample">Try an example</button>
+        </div>
+        <fieldset>
+          <legend>What should the agent do?</legend>
+          <div class="choices">
+            <label><input type="radio" name="task" value="plan"><span>Research</span></label>
+            <label><input type="radio" name="task" value="build" checked><span>Build a port</span></label>
+            <label><input type="radio" name="task" value="test"><span>Test a port</span></label>
+          </div>
+          <p id="scope" class="hint" aria-live="polite"></p>
+        </fieldset>
+        <div>
+          <label for="title">Game title</label>
+          <input id="title" name="title" placeholder="e.g. Comet Circuit (2001, Windows)" required maxlength="200" autocomplete="off">
+        </div>
+        <div>
+          <label for="source">Original game files</label>
+          <input id="source" name="source" placeholder="original/" aria-describedby="file-help" autocomplete="off">
+          <p class="hint" id="file-help">Enter a path the agent can read. No files are uploaded.</p>
+        </div>
+        <div>
+          <label for="folder">Project folder</label>
+          <input id="folder" name="folder" placeholder="Current working folder" autocomplete="off">
+        </div>
+        <div class="pair">
+          <div>
+            <label for="graphics">Graphics</label>
+            <select id="graphics" name="graphics">
+              <option value="auto">Let agent identify</option>
+              <option value="flat">2D</option>
+              <option value="three">3D</option>
+            </select>
+          </div>
+          <div>
+            <label for="targets">Platforms</label>
+            <select id="targets" name="targets">
+              <option value="all">Browser + desktop</option>
+              <option value="web">Browser only</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="notes">Extra details <span class="optional">Optional</span></label>
+          <textarea id="notes" name="notes" rows="2" placeholder="Languages, a level to test, earlier ports, known issues…" autocomplete="off"></textarea>
+        </div>
+        <div class="line bottom">
+          <button id="clear" class="link" type="reset">Reset</button>
+          <a class="preview-link" href="#preview">See prompt ↓</a>
+        </div>
+      </form>
+      <section id="preview" class="card" aria-labelledby="preview-title">
+        <div class="line tools">
+          <h2 id="preview-title"><span class="terminal" aria-hidden="true">&gt;_</span> <span id="filename">request.txt</span></h2>
+          <button class="primary" id="copy" type="button"><i class="copy-icon" aria-hidden="true"></i>Copy prompt</button>
+        </div>
+        <div id="output" tabindex="0" role="region" aria-label="Generated prompt"></div>
+        <div class="line footer">
+          <span id="count"></span>
+          <button id="download" type="button"><span aria-hidden="true">↓</span> Download .txt</button>
+        </div>
+      </section>
+    </div>
+    <p class="local">The builder runs in your browser. Review the prompt before sharing it with an agent.</p>
+    <noscript>Enable JavaScript to use the builder, or open the ready-made text examples in the GitHub repository.</noscript>
+  </main>
+  <dialog id="help" aria-labelledby="help-title">
+    <div class="line">
+      <h2 id="help-title">Using your prompt</h2>
+      <button id="close" type="button" aria-label="Close instructions">×</button>
+    </div>
+    <ol>
+      <li>Give your coding agent access to the project folder and your game files. Relative paths start in the project folder.</li>
+      <li>Choose <strong>Research</strong> for a plan, <strong>Build a port</strong> for local implementation, or <strong>Test a port</strong> for a report.</li>
+      <li>Enter the title and any paths or details the agent needs. Select <strong>Copy prompt</strong> and paste it into your coding agent.</li>
+    </ol>
+    <h3>Using a saved file instead?</h3>
+    <p>Download the prompt, save it as <code id="saved-path"></code> in your project and open that project in your agent. If it supports goals, send the following line by itself.</p>
+    <pre id="goal" tabindex="0"></pre>
+    <button id="copy-goal" class="primary" type="button">Copy goal</button>
+  </dialog>
+  <div id="message" role="status"></div>
+  <script type="module">const rules = {"build":"## Deliver a complete local port\n\nImplement and verify the whole game from the supplied material, including the applicable features and checks below. Preserve existing work and the intended mechanics. Fix defects you find, including original bugs. If this is a resumed port, inspect its current state, preserve working paths and pick up the outstanding work.\n\nUse the original release as the behavioral reference. Try promising readers and tools on copies of representative files before replacing them. Reuse compatible code, button artwork, input handling and tests. Keep each game's action mappings and timing correct. Record adaptations and archive working examples.\n\nCreate and maintain a root `AGENTS.md` for the next maintainer. Explain the execution path, important files, generated outputs and build, run and check commands. Keep a short progress record with evidence, open questions and the next step so another session can resume.","desktop":"## Verify offline Windows, Linux and macOS packages\n\nCheck that a clean checkout can produce personal builds for each desktop platform. Document tools, dependency versions, build commands, architectures, signing status and output paths. Keep personal builds independent of private signing keys and release services. Verify each package against the same game revision. Record filenames and SHA-256 checksums.\n\nInstall or unpack each available package in a clean environment. Disconnect external networking and launch without the source tree, original media or previous settings. Check the first usable screen, input, sound, language switching, saves, exit and restart.\n\nTest the actual Windows installer and portable package wherever offered, each in its own fresh Wine prefix. Repeat several cold launches and saved-profile restarts. Capture timestamped desktop screenshots on an isolated display before any click, keypress, focus change or resize. Confirm that the player can see the expected screen. Record startup times, Wine version, logs and GPU failures. Distinguish warnings from stalls.\n\nFor blank windows, investigate first-frame presentation under Wine. Keep workarounds specific to the affected path and preserve sandboxing. After any fix, rebuild and repeat the launch and gameplay checks on the final files. Report Wine and native Windows results separately. Identify any platforms that still need a native launch test.","editions":"## Handle all supplied editions\n\nInventory the original releases, patches, language packs and multilingual installers. Identify missing versions and use only files I supplied or sources I explicitly authorized. Keep source media read-only. Work from copies and record which files take precedence for each edition. Respect provider limits and stop on access refusals.\n\nOffer all supported languages in one build, with a chooser before play and a way to switch later. Preserve regional logic, fonts, text, voice, movies, timing and compatible save behavior. Smoke-test each edition and switch between them.\n\nCompare unpacked files and ranges within archives. Identify shared content by hash, keep one copy, and map each edition to its resources. Verify the reconstructed files and measure size savings. Tune compression for startup time, memory and decoding cost. Preserve audio loops, image quality and original data where exact bytes matter.","graphics":"## Check 3D rendering and in-game settings\n\nFill the viewport from ultrawide displays to portrait phones. On resize, fullscreen changes and rotation in either direction, update render targets, camera projection, culling, HUD layout and input coordinates together. Preserve proportions and progress. Check coverage and alignment during play, with settings open and after resuming.\n\nGroup the port’s added controls in one localized in-game cogwheel menu.\n\n- Offer Auto/native and preset rendering resolutions. Auto uses the viewport’s CSS size times the device pixel ratio once. For presets, derive width from the chosen height and current aspect ratio.\n- Scale both scene dimensions from 0.25× to 5× in 0.25× steps, defaulting to 1×. Downsample above native. Keep text, HUD and hit areas independent of scene scale.\n- Offer independent MSAA Off, 2×, 4× and 8×. Show actual resolution, scale and sample count. Explain unsupported combinations and preserve the last working setup on allocation failure.\n- Include “Show FPS counter”, off by default. Display the measured frame rate clear of controls. F9 hides or restores only the cogwheel once per press. Ignore key repeat and prevent stray input. Keep settings reachable by touch and controller.\n\nApply and remember choices immediately. Test 0.25×, 0.75×, 1×, 2× and 5×, every supported MSAA level, hardware limits and relaunch. Check that the enabled counter updates even with the cogwheel hidden and that hidden controls release their hit areas.","handoff":"## Finish the local release candidate\n\nMake each supported build self-contained. Players should be able to launch immediately without supplying an installer or original disc. Package only inputs cleared for the intended distribution. Document missing inputs and any limits on sharing them.\n\nVerify a fresh checkout with documented tools, locked dependencies and versioned inputs. Check hashes for large files. Explain how others can build, host the complete site, and reproduce your checks without your local directories or credentials.\n\nPrepare a README, release notes, artifact paths, checksums and a real gameplay screenshot. Record the version, exact commands, test coverage, unresolved differences and any unverified platforms. Describe how to publish matching source, decompilation where permitted, binaries and a website update with rollback once authorized. Leave publication to a separate instruction.\n\nVerify each requested outcome before marking the goal complete. If an external blocker remains, identify what is blocked, the evidence and what would unblock it.","plan":"## Prepare the handoff\n\nInspect the supplied files read-only. Identify the launcher, actual game modules, data, scripts, languages and patches. Separate verified findings from assumptions. Where a detail is unknown, give a concrete way to find it. If files are unavailable, base the preliminary report on public evidence and list what still needs the files.\n\nWrite a game-specific implementation prompt in your reply. Include the exact input and output locations, likely reusable code and tools, a test of their compatibility and the first technical risk to resolve. Plan a complete indexed decompilation before implementing the port. For native x86, prioritize build-time translation to WebAssembly, with translated game logic running live. Identify the original script runtime where applicable.\n\nCover playable builds, graphics, touch controls, language switching, input, audio, saves, memory headroom, performance and a focused test plan. Check the original and console counterparts for controller vibration. If any version supports it, include rumble and physical controller checks in the brief. Choose a representative level or activity, what to smoke-test and the actual evidence of success. Keep the work local until a release is separately authorized.\n\nReturn the findings, a ready-to-paste brief, and a one-line goal for an implementation agent. End after delivering the plan. Leave the game and project files untouched.","play":"## Check how the game plays\n\nCompare controls, timing, progression, saves and scene transitions against the supplied original. Keep fixed-aspect artwork and video proportional. Verify speech, music, effects and subtitles in the right scene and language. Listen for missing cues, loops, overlap and drift after skipping, pausing and resuming.\n\nCheck keyboard, pointer, controller and touch input where supported. For the browser target, test Android Chrome in both orientations and rotate during play. Keep controls within reach and clear of the HUD, screen cutouts and each other. Check hit areas, simultaneous actions and release after a cancelled touch.\n\nInvestigate controller vibration in the original game and console releases of the same title. If any version supports rumble, implement it on capable controllers even when the PC original lacks it. Record the reference edition. Match verified events, timing, duration, strength and motor patterns where possible. Use the active player’s controller and respect their vibration setting. Stop effects on pause, focus loss, disconnect and exit. Preserve play on unsupported devices. Check a triggering event, a quiet action and reconnecting with a real controller when available. Distinguish physical feedback from simulated calls in the report.\n\nOn first viewing and replay, one press of E, Square (Xbox X, standard gamepad button 2) or one tap anywhere on the game surface should skip exactly one dialogue line, intro or cutscene. Consume the release and any synthetic click. End audio and subtitles cleanly, apply required events once and preserve player choices.\n\nIf the game prints, check the browser or system print dialog, document layout, cancellation, retry and return to play.\n\nRecord every difference in `docs/functional-parity.md` with the edition, platform, reproduction steps, expected and observed behavior, impact and evidence. Include deliberate changes and inherited bugs. When authorized to fix defects, correct every one found, including crashes, deadlocks and softlocks. Preserve intended mechanics. Add a regression check, replay through the next milestone and verify save and reload where applicable. Keep unresolved issues open.","recovery":"## Recover the original program before porting it\n\nWork on copies of the supplied game files. Preserve the originals and index their paths, versions and hashes. Complete the decompilation in `original-game-decompiled/` before implementing the host or starting recompilation. Cover every distinct executable, game module, authored script, bytecode file and scene that drives play. Identify supporting installers and libraries. Map entry points, callbacks, imports, addresses, script offsets and resource IDs to the inputs. Label reconstructed code and unresolved behavior explicitly.\n\nFor native x86, use the A2 Racer 4 approach. Pin a compatible compiler revision and translate reachable functions in bulk to WebAssembly during the build. Include indirect calls, callbacks and virtual methods. Adapt the loader, memory layout, calling conventions and host interfaces to the actual executable format. Produce an address map and report unsupported instructions, missing imports and unresolved calls. Fix gaps and rerun the failing path.\n\nRun the compiled code live. Preserve the game’s own script runtime and authored data. Reserve CPU emulation for reference comparisons. Early in development, trace real input through original logic to a visible or audible result. Check distinct frames and game time under CPU slowdown.\n\nArchive useful game-specific tools with their source, dependencies, tested sample command and expected output. Keep shared utilities in one place and record their versions.","research":"## Find existing work first\n\nIdentify the game, engine, platform, editions and alternate titles from the supplied material. Search public repositories and project pages under the original and localized titles. Tell me promptly about any existing port, including partial work. Link to it, explain what it supports, what is missing and which parts can be reused. Before starting a substantially duplicate implementation, ask which path to take. Honor any choice I have already made. Continue research and testing within the selected scope.\n\nSearch Nostalgia Realm’s public ports on both [GitHub](https://github.com/NostalgiaRealm?tab=repositories) and [GitLab](https://gitlab.com/Nostalgia_Realm). Check current branches and tags. Count mirrors of the same revision once. Look beyond title matches for related engines, formats and features. Inspect actual files in promising projects and any local ports I provide. If a host is unavailable, record the gap and use accessible sources.\n\nLook for script and bytecode readers, unpackers, converters, compiler stages, touch buttons, input handlers and tests. Identify the exact source files, revision, reuse terms and a small compatibility check. Prefer adapting a working tool to starting from scratch. Preserve credits.\n\nFor examples, see the [A2 Racer 4 compiler](https://github.com/NostalgiaRealm/A2-Racer-4/tree/main/tools/recomp), [its touch controls](https://github.com/NostalgiaRealm/A2-Racer-4/blob/main/source/input/touch.js) and [Robot Spot’s Win16 loader](https://github.com/NostalgiaRealm/Zoeken-naar-Robot-Spot/blob/main/tools/recomp/loader16.py). Check compatibility with this game before choosing an approach.","schedule":"## Manage the work\n\nCheck for overlapping builds and tests on the same host. Coordinate shared resources with authorized collaborators before CPU-heavy work. Agree on quiet benchmark windows with explicit times and a time zone. Keep light work moving, leave other jobs intact, release the slot when done and repeat measurements affected by contention.\n\nMake explicitly requested long runs resumable, with status, pause, resume and result checks. Collect useful summaries and failures instead of streaming routine logs.","test":"## Test the existing port\n\nUse the existing project and its normal entry points. Read its README, agent guide, release notes, known differences and current tests. Identify the revision and the applicable builds. Use a disposable checkout, user profiles and local staging. Preserve the existing worktree, real player data and live services.\n\nThis is a test-only assignment. Run the applicable checks below and report failures, missing features and recommended fixes. Leave source code and release files untouched. Write only test artifacts and the report, or return the report in chat if the project is read-only. Document which comparisons are possible with the original files available.\n\nGive each failure a short reproduction path, the player impact, the observed result and a proposed regression check. Report what passed, what was briefly exercised, what remains untested and why.","testing":"## Verify real play and memory use\n\nRun the project's existing checks for loading, archive reads, rendering, sound, input, saves and settings. Exercise the normal launcher as soon as the game runs and repeat the checks on the final build. Use disposable profiles to protect real saves.\n\nPlay one representative level or activity to completion from a fresh start using real controls. Include a loss and retry where supported. Check pause, settings, resume, fullscreen and resize. Earn progress, save, exit and relaunch. Confirm that progress and settings survive. Briefly enter other easily reached levels, rooms and editions to check visuals, audio and input. Reserve exhaustive runs for an explicit request.\n\nMeasure peak live allocations during the heaviest transition. Compare the peak with heap and allocator limits. Repeat the same activity several times in one session, measuring live bytes and media caches at the same idle point. Check that freed space gets reused. Report remaining headroom, growth and any uncertainty about reaching the ending.\n\nRecord the build, commands, route, inputs, expected and actual results, evidence and retests in `docs/functional-parity.md`. Distinguish completed playthroughs, brief checks and untested configurations. Keep any crash, hang, softlock or progression blocker open until its failing path passes.","web":"## Verify the browser build on an independent host\n\nFrom a clean checkout, verify one complete static export on a separate origin. Document root and subdirectory hosting, HTTPS, MIME types, byte ranges, caching and required isolation headers. Check that all game files load from that deployment. Test fresh play, sound and save restoration in Chrome and Firefox and through Playwright in Chromium, Firefox and WebKit.\n\nIn Android Chrome on a virtual device, throttle CPU and network together. Measure cold and warm time to playable input, request count, bytes and decoding cost. Compare compression settings. Separately target sustained 30 FPS in active play at 800×360 CSS pixels, DPR 2, 8× CPU slowdown and native 1× scale. Check the 1600×720 buffer, frame times, visuals, audio and game speed.\n\nStage an upgrade from the previous release at the same HTTPS origin and paths. Simulate a first upgrade locally. Keep real disk caching. Compare a clean launch, a returning profile and an old tab with workers left running. Enter new areas, read partially cached media, save and reopen. Check validators, requested ranges, 206 lengths, full 200 responses and transferred bytes for mixed versions or unnecessary downloads.\n\nUse a local server to trigger 429 and 503. Check shared download pauses, Retry-After, bounded retries, progress retention and recovery. Reject error pages as game data."};
+export const examples = {
+  build: {
+    task: "build",
+    title: "Comet Circuit (2001, Windows)",
+    source: "original/Comet Circuit/",
+    folder: "ports/comet-circuit/",
+    graphics: "three",
+    desktop: true,
+    notes: "The discs contain English and Spanish editions. Use Harbor Loop for the representative race. Compare steering, braking and controller vibration with the supplied reference recordings."
+  },
+  plan: {
+    task: "plan",
+    title: "Willow’s Workshop (1997, Windows)",
+    source: "original/Workshop Disc/",
+    folder: "ports/workshop/",
+    graphics: "flat",
+    desktop: false,
+    notes: "Identify the script format and check whether Print sends the picture to the system printer. Use the postcard activity for the first check."
+  },
+  test: {
+    task: "test",
+    title: "Willow’s Workshop (1997, Windows)",
+    source: "reference/Workshop Disc/",
+    folder: "ports/workshop/",
+    graphics: "flat",
+    desktop: false,
+    notes: "Play the postcard activity, cancel the print dialog, then save and reopen the card. Check the paint and music rooms briefly."
+  }
+};
+
+// This function also runs inside the standalone HTML and in the example generator.
+export const tasks = {
+  build: { title: "Port", file: "request.txt", goal: "Build and verify the full local port" },
+  plan: { title: "Research", file: "research.txt", goal: "Research the game and return the porting brief only" },
+  test: { title: "Test", file: "testing.txt", goal: "Run the scoped tests and report the evidence" }
+};
+
+export function fileGoal(task) {
+  const { goal, file } = tasks[task];
+  return "/goal " + goal + " described in docs/" + file + " in this project. Respect its scope and verify the requested outcome.";
+}
+
+export function compose(rules, options) {
+  const { task, title, source, folder, graphics, desktop, notes } = options;
+  const game = title.trim() || "the supplied game";
+  const project = folder.trim() || "the current project folder";
+  const media = source.trim() || (task === "test" ? "use available reference material in the project" : "original/ inside the project");
+  const targets = desktop ? "Browser, Windows, Linux and macOS" : "Browser only";
+  const display = {
+    auto: "Identify the game's display mode from the supplied material.",
+    flat: "2D. Preserve the authored proportions and map pointer input to the visible play area.",
+    three: "3D. Adapt the view and controls to the device."
+  }[graphics];
+  const brief = [
+    "# " + tasks[task].title + " " + game,
+    "",
+    "- Project folder — " + project,
+    "- Original game files — " + media,
+    "- Targets — " + targets,
+    "- Graphics — " + display
+  ];
+  if (notes.trim()) brief.push("", "## Project details", "", notes.trim());
+
+  const scope = {
+    plan: "Research only. Return a plan and a ready-to-use prompt. Do not start a build, modify files, run the game or publish anything.",
+    build: "Build and test the complete port locally. Use only material I supply or explicitly authorize for this project. Keep deployment, uploads and public releases outside this task.",
+    test: "Test the existing port and report the results. Treat every implementation or repair instruction below as an acceptance check. Report gaps and propose fixes without editing the game. Preserve the code, current releases and live services. Use disposable test data."
+  }[task];
+  const sections = [
+    brief.join("\n"),
+    "## Goal and scope\n\n" + scope + "\n\n" +
+      "Use one active goal for this assignment if supported. Check for an existing matching goal first. Otherwise track the same outcome with a checklist. Continue through recoverable failures and verify the requested outcome. If a necessary input is missing, name it and continue any independent work.",
+    rules.research
+  ];
+
+  if (task === "plan") {
+    sections.push(rules.plan);
+    sections.push("Include the clean source build, independent static hosting and a real gameplay check in the brief. Cover browser cache upgrades, slow Android loading and a 30 FPS target at 800×360 CSS pixels, DPR 2 and 8× CPU slowdown. Plan one complete representative activity with save and relaunch, a heap growth check and brief checks of other reachable content.");
+    if (desktop) {
+      sections.push("Include offline personal builds for Windows, Linux and macOS. Require a visible first frame before input on cold and saved-profile Wine launches, with native Windows evidence recorded separately.");
+    }
+    if (graphics !== "flat") {
+      sections.push("For 3D gameplay, include responsive framing, a 0.25×–5× render scale in 0.25× steps, MSAA Off/2×/4×/8×, and a Show FPS counter toggle in the settings cogwheel. F9 toggles the cogwheel independently.");
+    }
+    return sections.join("\n\n");
+  }
+
+  sections.push(rules[task], rules.schedule);
+  if (task === "build") {
+    sections.push(rules.editions, rules.recovery);
+  } else {
+    sections.push("Check every included language from the chooser where available. Switch editions and check text, speech, movies and saves. Compare documented language coverage with the packages.");
+  }
+  sections.push(rules.play);
+  if (graphics === "three") sections.push(rules.graphics);
+  if (graphics === "auto") {
+    sections.push(rules.graphics.replace("## Check 3D rendering and in-game settings", "## For 3D gameplay only, check rendering and in-game settings"));
+  }
+  if (graphics !== "three") {
+    sections.push("For 2D gameplay, keep fixed-aspect artwork proportional and hit areas aligned after resizing. If there is a graphics cogwheel, include Show FPS counter, off by default. Remember its state separately from F9 cogwheel visibility.");
+  }
+  sections.push(rules.testing, rules.web);
+  if (desktop) sections.push(rules.desktop);
+  if (task === "build") sections.push(rules.handoff);
+  return sections.join("\n\n");
+}
+
+const byId = id => document.getElementById(id);
+const form = byId("options");
+const area = byId("output");
+const help = byId("help");
+const scopes = {
+  plan: "Get a feasibility review and an implementation brief.",
+  build: "Build and test locally. Publication is a separate step.",
+  test: "Check an existing build and report issues without editing code."
+};
+let promptText = "";
+let lastTask;
+let noticeTimer;
+
+function showNotice(text) {
+  const box = byId("message");
+  box.textContent = text;
+  box.classList.add("active");
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => box.classList.remove("active"), 3000);
+}
+
+function preview(text) {
+  const content = document.createDocumentFragment();
+  for (const part of text.split(/(^#{1,2} .+$)/gm)) {
+    if (part.startsWith("# ") || part.startsWith("## ")) {
+      const heading = document.createElement("strong");
+      if (part.startsWith("# ")) heading.className = "first";
+      heading.textContent = part;
+      content.append(heading);
+    } else {
+      content.append(document.createTextNode(part));
+    }
+  }
+  area.replaceChildren(content);
+}
+
+function render() {
+  const fields = Object.fromEntries(new FormData(form));
+  const { task } = fields;
+  const name = tasks[task].file;
+  byId("title").setCustomValidity("");
+  byId("filename").textContent = name;
+  byId("saved-path").textContent = "docs/" + name;
+  byId("goal").textContent = fileGoal(task);
+  byId("source").placeholder = task === "test" ? "Available reference files in the project" : "original/";
+  if (task !== lastTask) {
+    area.scrollTop = 0;
+    byId("scope").textContent = scopes[task];
+    lastTask = task;
+  }
+  promptText = compose(rules, { ...fields, desktop: fields.targets === "all" });
+  preview(promptText);
+  byId("count").textContent = promptText.split(/\s+/).length.toLocaleString("en") + " words";
+}
+
+function checkTitle() {
+  const title = byId("title");
+  if (!title.value.trim()) title.setCustomValidity("Enter the game title or try an example.");
+  return form.reportValidity();
+}
+
+async function copyText(text, button, visibleElement) {
+  const label = button.lastChild;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // Offline files and some webviews can restrict clipboard access.
+    const range = document.createRange();
+    range.selectNodeContents(visibleElement);
+    visibleElement.focus();
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent = "Selection ready";
+    if (!help.open) showNotice("Use Copy on the selected text, or download the .txt file.");
+    return;
+  }
+  label.textContent = "Copied!";
+  if (!help.open) showNotice("Prompt copied. Paste it into your coding agent.");
+}
+
+function attachCopy(button, getText, element) {
+  const normal = button.lastChild.textContent;
+  let timer;
+  button.addEventListener("click", async () => {
+    if (element === area && !checkTitle()) return;
+    await copyText(getText(), button, element);
+    clearTimeout(timer);
+    timer = setTimeout(() => button.lastChild.textContent = normal, 2300);
+  });
+}
+
+attachCopy(byId("copy"), () => promptText, area);
+attachCopy(byId("copy-goal"), () => byId("goal").textContent, byId("goal"));
+
+byId("download").addEventListener("click", () => {
+  if (!checkTitle()) return;
+  const file = new Blob([promptText, "\n"], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(file);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = byId("filename").textContent;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+});
+
+byId("sample").addEventListener("click", () => {
+  const sample = examples[form.elements.task.value];
+  for (const name of ["title", "source", "folder", "graphics", "notes"]) {
+    byId(name).value = sample[name];
+  }
+  byId("targets").value = sample.desktop ? "all" : "web";
+  area.scrollTop = 0;
+  render();
+});
+byId("guide").addEventListener("click", () => help.showModal());
+byId("close").addEventListener("click", () => help.close());
+form.addEventListener("input", render);
+form.addEventListener("submit", event => event.preventDefault());
+form.addEventListener("reset", () => queueMicrotask(() => {
+  area.scrollTop = 0;
+  render();
+}));
+window.addEventListener("pageshow", render);
+render();
+</script>
+</body>
+</html>

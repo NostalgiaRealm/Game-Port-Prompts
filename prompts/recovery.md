@@ -1,0 +1,9 @@
+## Recover the original program before porting it
+
+Work on copies of the supplied game files. Preserve the originals and index their paths, versions and hashes. Complete the decompilation in `original-game-decompiled/` before implementing the host or starting recompilation. Cover every distinct executable, game module, authored script, bytecode file and scene that drives play. Identify supporting installers and libraries. Map entry points, callbacks, imports, addresses, script offsets and resource IDs to the inputs. Label reconstructed code and unresolved behavior explicitly.
+
+For native x86, use the A2 Racer 4 approach. Pin a compatible compiler revision and translate reachable functions in bulk to WebAssembly during the build. Include indirect calls, callbacks and virtual methods. Adapt the loader, memory layout, calling conventions and host interfaces to the actual executable format. Produce an address map and report unsupported instructions, missing imports and unresolved calls. Fix gaps and rerun the failing path.
+
+Run the compiled code live. Preserve the game’s own script runtime and authored data. Reserve CPU emulation for reference comparisons. Early in development, trace real input through original logic to a visible or audible result. Check distinct frames and game time under CPU slowdown.
+
+Archive useful game-specific tools with their source, dependencies, tested sample command and expected output. Keep shared utilities in one place and record their versions.

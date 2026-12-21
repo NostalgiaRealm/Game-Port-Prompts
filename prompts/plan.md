@@ -1,0 +1,9 @@
+## Prepare the handoff
+
+Inspect the supplied files read-only. Identify the launcher, actual game modules, data, scripts, languages and patches. Separate verified findings from assumptions. Where a detail is unknown, give a concrete way to find it. If files are unavailable, base the preliminary report on public evidence and list what still needs the files.
+
+Write a game-specific implementation prompt in your reply. Include the exact input and output locations, likely reusable code and tools, a test of their compatibility and the first technical risk to resolve. Plan a complete indexed decompilation before implementing the port. For native x86, prioritize build-time translation to WebAssembly, with translated game logic running live. Identify the original script runtime where applicable.
+
+Cover playable builds, graphics, touch controls, language switching, input, audio, saves, memory headroom, performance and a focused test plan. Check the original and console counterparts for controller vibration. If any version supports it, include rumble and physical controller checks in the brief. Choose a representative level or activity, what to smoke-test and the actual evidence of success. Keep the work local until a release is separately authorized.
+
+Return the findings, a ready-to-paste brief, and a one-line goal for an implementation agent. End after delivering the plan. Leave the game and project files untouched.

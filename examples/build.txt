@@ -1,0 +1,125 @@
+# Port Comet Circuit (2001, Windows)
+
+- Project folder — ports/comet-circuit/
+- Original game files — original/Comet Circuit/
+- Targets — Browser, Windows, Linux and macOS
+- Graphics — 3D. Adapt the view and controls to the device.
+
+## Project details
+
+The discs contain English and Spanish editions. Use Harbor Loop for the representative race. Compare steering, braking and controller vibration with the supplied reference recordings.
+
+## Goal and scope
+
+Build and test the complete port locally. Use only material I supply or explicitly authorize for this project. Keep deployment, uploads and public releases outside this task.
+
+Use one active goal for this assignment if supported. Check for an existing matching goal first. Otherwise track the same outcome with a checklist. Continue through recoverable failures and verify the requested outcome. If a necessary input is missing, name it and continue any independent work.
+
+## Find existing work first
+
+Identify the game, engine, platform, editions and alternate titles from the supplied material. Search public repositories and project pages under the original and localized titles. Tell me promptly about any existing port, including partial work. Link to it, explain what it supports, what is missing and which parts can be reused. Before starting a substantially duplicate implementation, ask which path to take. Honor any choice I have already made. Continue research and testing within the selected scope.
+
+Search Nostalgia Realm’s public ports on both [GitHub](https://github.com/NostalgiaRealm?tab=repositories) and [GitLab](https://gitlab.com/Nostalgia_Realm). Check current branches and tags. Count mirrors of the same revision once. Look beyond title matches for related engines, formats and features. Inspect actual files in promising projects and any local ports I provide. If a host is unavailable, record the gap and use accessible sources.
+
+Look for script and bytecode readers, unpackers, converters, compiler stages, touch buttons, input handlers and tests. Identify the exact source files, revision, reuse terms and a small compatibility check. Prefer adapting a working tool to starting from scratch. Preserve credits.
+
+For examples, see the [A2 Racer 4 compiler](https://github.com/NostalgiaRealm/A2-Racer-4/tree/main/tools/recomp), [its touch controls](https://github.com/NostalgiaRealm/A2-Racer-4/blob/main/source/input/touch.js) and [Robot Spot’s Win16 loader](https://github.com/NostalgiaRealm/Zoeken-naar-Robot-Spot/blob/main/tools/recomp/loader16.py). Check compatibility with this game before choosing an approach.
+
+## Deliver a complete local port
+
+Implement and verify the whole game from the supplied material, including the applicable features and checks below. Preserve existing work and the intended mechanics. Fix defects you find, including original bugs. If this is a resumed port, inspect its current state, preserve working paths and pick up the outstanding work.
+
+Use the original release as the behavioral reference. Try promising readers and tools on copies of representative files before replacing them. Reuse compatible code, button artwork, input handling and tests. Keep each game's action mappings and timing correct. Record adaptations and archive working examples.
+
+Create and maintain a root `AGENTS.md` for the next maintainer. Explain the execution path, important files, generated outputs and build, run and check commands. Keep a short progress record with evidence, open questions and the next step so another session can resume.
+
+## Manage the work
+
+Check for overlapping builds and tests on the same host. Coordinate shared resources with authorized collaborators before CPU-heavy work. Agree on quiet benchmark windows with explicit times and a time zone. Keep light work moving, leave other jobs intact, release the slot when done and repeat measurements affected by contention.
+
+Make explicitly requested long runs resumable, with status, pause, resume and result checks. Collect useful summaries and failures instead of streaming routine logs.
+
+## Handle all supplied editions
+
+Inventory the original releases, patches, language packs and multilingual installers. Identify missing versions and use only files I supplied or sources I explicitly authorized. Keep source media read-only. Work from copies and record which files take precedence for each edition. Respect provider limits and stop on access refusals.
+
+Offer all supported languages in one build, with a chooser before play and a way to switch later. Preserve regional logic, fonts, text, voice, movies, timing and compatible save behavior. Smoke-test each edition and switch between them.
+
+Compare unpacked files and ranges within archives. Identify shared content by hash, keep one copy, and map each edition to its resources. Verify the reconstructed files and measure size savings. Tune compression for startup time, memory and decoding cost. Preserve audio loops, image quality and original data where exact bytes matter.
+
+## Recover the original program before porting it
+
+Work on copies of the supplied game files. Preserve the originals and index their paths, versions and hashes. Complete the decompilation in `original-game-decompiled/` before implementing the host or starting recompilation. Cover every distinct executable, game module, authored script, bytecode file and scene that drives play. Identify supporting installers and libraries. Map entry points, callbacks, imports, addresses, script offsets and resource IDs to the inputs. Label reconstructed code and unresolved behavior explicitly.
+
+For native x86, use the A2 Racer 4 approach. Pin a compatible compiler revision and translate reachable functions in bulk to WebAssembly during the build. Include indirect calls, callbacks and virtual methods. Adapt the loader, memory layout, calling conventions and host interfaces to the actual executable format. Produce an address map and report unsupported instructions, missing imports and unresolved calls. Fix gaps and rerun the failing path.
+
+Run the compiled code live. Preserve the game’s own script runtime and authored data. Reserve CPU emulation for reference comparisons. Early in development, trace real input through original logic to a visible or audible result. Check distinct frames and game time under CPU slowdown.
+
+Archive useful game-specific tools with their source, dependencies, tested sample command and expected output. Keep shared utilities in one place and record their versions.
+
+## Check how the game plays
+
+Compare controls, timing, progression, saves and scene transitions against the supplied original. Keep fixed-aspect artwork and video proportional. Verify speech, music, effects and subtitles in the right scene and language. Listen for missing cues, loops, overlap and drift after skipping, pausing and resuming.
+
+Check keyboard, pointer, controller and touch input where supported. For the browser target, test Android Chrome in both orientations and rotate during play. Keep controls within reach and clear of the HUD, screen cutouts and each other. Check hit areas, simultaneous actions and release after a cancelled touch.
+
+Investigate controller vibration in the original game and console releases of the same title. If any version supports rumble, implement it on capable controllers even when the PC original lacks it. Record the reference edition. Match verified events, timing, duration, strength and motor patterns where possible. Use the active player’s controller and respect their vibration setting. Stop effects on pause, focus loss, disconnect and exit. Preserve play on unsupported devices. Check a triggering event, a quiet action and reconnecting with a real controller when available. Distinguish physical feedback from simulated calls in the report.
+
+On first viewing and replay, one press of E, Square (Xbox X, standard gamepad button 2) or one tap anywhere on the game surface should skip exactly one dialogue line, intro or cutscene. Consume the release and any synthetic click. End audio and subtitles cleanly, apply required events once and preserve player choices.
+
+If the game prints, check the browser or system print dialog, document layout, cancellation, retry and return to play.
+
+Record every difference in `docs/functional-parity.md` with the edition, platform, reproduction steps, expected and observed behavior, impact and evidence. Include deliberate changes and inherited bugs. When authorized to fix defects, correct every one found, including crashes, deadlocks and softlocks. Preserve intended mechanics. Add a regression check, replay through the next milestone and verify save and reload where applicable. Keep unresolved issues open.
+
+## Check 3D rendering and in-game settings
+
+Fill the viewport from ultrawide displays to portrait phones. On resize, fullscreen changes and rotation in either direction, update render targets, camera projection, culling, HUD layout and input coordinates together. Preserve proportions and progress. Check coverage and alignment during play, with settings open and after resuming.
+
+Group the port’s added controls in one localized in-game cogwheel menu.
+
+- Offer Auto/native and preset rendering resolutions. Auto uses the viewport’s CSS size times the device pixel ratio once. For presets, derive width from the chosen height and current aspect ratio.
+- Scale both scene dimensions from 0.25× to 5× in 0.25× steps, defaulting to 1×. Downsample above native. Keep text, HUD and hit areas independent of scene scale.
+- Offer independent MSAA Off, 2×, 4× and 8×. Show actual resolution, scale and sample count. Explain unsupported combinations and preserve the last working setup on allocation failure.
+- Include “Show FPS counter”, off by default. Display the measured frame rate clear of controls. F9 hides or restores only the cogwheel once per press. Ignore key repeat and prevent stray input. Keep settings reachable by touch and controller.
+
+Apply and remember choices immediately. Test 0.25×, 0.75×, 1×, 2× and 5×, every supported MSAA level, hardware limits and relaunch. Check that the enabled counter updates even with the cogwheel hidden and that hidden controls release their hit areas.
+
+## Verify real play and memory use
+
+Run the project's existing checks for loading, archive reads, rendering, sound, input, saves and settings. Exercise the normal launcher as soon as the game runs and repeat the checks on the final build. Use disposable profiles to protect real saves.
+
+Play one representative level or activity to completion from a fresh start using real controls. Include a loss and retry where supported. Check pause, settings, resume, fullscreen and resize. Earn progress, save, exit and relaunch. Confirm that progress and settings survive. Briefly enter other easily reached levels, rooms and editions to check visuals, audio and input. Reserve exhaustive runs for an explicit request.
+
+Measure peak live allocations during the heaviest transition. Compare the peak with heap and allocator limits. Repeat the same activity several times in one session, measuring live bytes and media caches at the same idle point. Check that freed space gets reused. Report remaining headroom, growth and any uncertainty about reaching the ending.
+
+Record the build, commands, route, inputs, expected and actual results, evidence and retests in `docs/functional-parity.md`. Distinguish completed playthroughs, brief checks and untested configurations. Keep any crash, hang, softlock or progression blocker open until its failing path passes.
+
+## Verify the browser build on an independent host
+
+From a clean checkout, verify one complete static export on a separate origin. Document root and subdirectory hosting, HTTPS, MIME types, byte ranges, caching and required isolation headers. Check that all game files load from that deployment. Test fresh play, sound and save restoration in Chrome and Firefox and through Playwright in Chromium, Firefox and WebKit.
+
+In Android Chrome on a virtual device, throttle CPU and network together. Measure cold and warm time to playable input, request count, bytes and decoding cost. Compare compression settings. Separately target sustained 30 FPS in active play at 800×360 CSS pixels, DPR 2, 8× CPU slowdown and native 1× scale. Check the 1600×720 buffer, frame times, visuals, audio and game speed.
+
+Stage an upgrade from the previous release at the same HTTPS origin and paths. Simulate a first upgrade locally. Keep real disk caching. Compare a clean launch, a returning profile and an old tab with workers left running. Enter new areas, read partially cached media, save and reopen. Check validators, requested ranges, 206 lengths, full 200 responses and transferred bytes for mixed versions or unnecessary downloads.
+
+Use a local server to trigger 429 and 503. Check shared download pauses, Retry-After, bounded retries, progress retention and recovery. Reject error pages as game data.
+
+## Verify offline Windows, Linux and macOS packages
+
+Check that a clean checkout can produce personal builds for each desktop platform. Document tools, dependency versions, build commands, architectures, signing status and output paths. Keep personal builds independent of private signing keys and release services. Verify each package against the same game revision. Record filenames and SHA-256 checksums.
+
+Install or unpack each available package in a clean environment. Disconnect external networking and launch without the source tree, original media or previous settings. Check the first usable screen, input, sound, language switching, saves, exit and restart.
+
+Test the actual Windows installer and portable package wherever offered, each in its own fresh Wine prefix. Repeat several cold launches and saved-profile restarts. Capture timestamped desktop screenshots on an isolated display before any click, keypress, focus change or resize. Confirm that the player can see the expected screen. Record startup times, Wine version, logs and GPU failures. Distinguish warnings from stalls.
+
+For blank windows, investigate first-frame presentation under Wine. Keep workarounds specific to the affected path and preserve sandboxing. After any fix, rebuild and repeat the launch and gameplay checks on the final files. Report Wine and native Windows results separately. Identify any platforms that still need a native launch test.
+
+## Finish the local release candidate
+
+Make each supported build self-contained. Players should be able to launch immediately without supplying an installer or original disc. Package only inputs cleared for the intended distribution. Document missing inputs and any limits on sharing them.
+
+Verify a fresh checkout with documented tools, locked dependencies and versioned inputs. Check hashes for large files. Explain how others can build, host the complete site, and reproduce your checks without your local directories or credentials.
+
+Prepare a README, release notes, artifact paths, checksums and a real gameplay screenshot. Record the version, exact commands, test coverage, unresolved differences and any unverified platforms. Describe how to publish matching source, decompilation where permitted, binaries and a website update with rollback once authorized. Leave publication to a separate instruction.
+
+Verify each requested outcome before marking the goal complete. If an external blocker remains, identify what is blocked, the evidence and what would unblock it.
