@@ -12,7 +12,7 @@ For each asset policy, send signed-out GETs with identity and gzip accepted. A m
 
 Record URLs, ranges, statuses, headers and body comparisons. Include the same checks in the handoff for the public URLs after every separately authorized deployment or rollback, including the first release. Leave live verification pending until the public checks pass. Keep this assignment local.
 
-In Android Chrome on a virtual device, throttle CPU and network together. Compare cold and warm time to playable input and a representative scene change with and without gzip. Record requests, transferred bytes, decoding CPU time, peak memory and stalls. Separately target sustained 30 FPS in active play at 800×360 CSS pixels, DPR 2, 8× CPU slowdown and native 1× scale. Check the 1600×720 buffer, frame times, visuals, audio and game speed.
+In Android Chrome on a virtual device, throttle CPU and network together. Compare cold and warm time to playable input and a representative scene change with and without gzip. Record requests, transferred bytes, decoding CPU time, peak memory and stalls. Separately verify a minimum of 30 FPS in sustained active play at 800×360 CSS pixels, DPR 2, 8× CPU slowdown and native 1× scale. Check the 1600×720 buffer, frame times, visuals, audio and game speed. Test uncapped rendering separately on a faster device.
 
 Stage an upgrade from the previous release at the same HTTPS origin and paths. Simulate a first upgrade locally. Keep real disk caching. Compare a clean launch, a returning profile and an old tab with workers left running. Enter new areas, read partially cached media, save and reopen. Check validators, requested ranges, 206 lengths, full 200 responses and transferred bytes for mixed versions or unnecessary downloads.
 

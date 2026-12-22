@@ -45,7 +45,7 @@ export function compose(rules, options) {
 
   if (task === "plan") {
     sections.push(rules.plan);
-    sections.push("Include the clean source build, independent static hosting and a real gameplay check in the brief. Cover browser cache upgrades, slow Android loading and a 30 FPS target at 800×360 CSS pixels, DPR 2 and 8× CPU slowdown. Plan one complete representative activity with save and relaunch, a heap growth check and brief checks of other reachable content.");
+    sections.push("Include the clean source build, independent static hosting and a real gameplay check in the brief. Cover browser cache upgrades, slow Android loading and a minimum of 30 FPS at 800×360 CSS pixels, DPR 2 and 8× CPU slowdown. Plan one complete representative activity with save and relaunch, a heap growth check and brief checks of other reachable content.");
     if (desktop) {
       sections.push("Include offline personal builds for Windows, Linux and macOS. Require a visible first frame before input on cold and saved-profile Wine launches, with native Windows evidence recorded separately.");
     }

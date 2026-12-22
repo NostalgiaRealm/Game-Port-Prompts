@@ -2,6 +2,8 @@
 
 Compare controls, timing, progression, saves and scene transitions against the supplied original. Keep fixed-aspect artwork and video proportional. Verify speech, music, effects and subtitles in the right scene and language. Listen for missing cues, loops, overlap and drift after skipping, pausing and resuming.
 
+In 2D and 3D, remove artificial frame-rate limits by default wherever possible. Render as fast as the device and display allow. Keep game speed, physics and movement independent of drawing. Use the original simulation step or equivalent elapsed-time logic and interpolate motion when needed. Apply each input edge and scripted event once. Handle slow frames without skipping collisions and resume without a jump. Preserve authored animation, audio and video timing.
+
 Check keyboard, pointer, controller and touch input where supported. For the browser target, test Android Chrome in both orientations and rotate during play. Keep controls within reach and clear of the HUD, screen cutouts and each other. Check hit areas, simultaneous actions and release after a cancelled touch.
 
 Investigate controller vibration in the original game and console releases of the same title. If any version supports rumble, implement it on capable controllers even when the PC original lacks it. Record the reference edition. Match verified events, timing, duration, strength and motor patterns where possible. Use the active player’s controller and respect their vibration setting. Stop effects on pause, focus loss, disconnect and exit. Preserve play on unsupported devices. Check a triggering event, a quiet action and reconnecting with a real controller when available. Distinguish physical feedback from simulated calls in the report.
