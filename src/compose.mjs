@@ -40,7 +40,8 @@ export function compose(rules, options) {
     brief.join("\n"),
     "## Goal and scope\n\n" + scope + "\n\n" +
       "Use one active goal for this assignment if supported. Check for an existing matching goal first. Otherwise track the same outcome with a checklist. Continue through recoverable failures and verify the requested outcome. If a necessary input is missing, name it and continue any independent work.",
-    rules.research
+    rules.research,
+    rules.release
   ];
 
   if (task === "plan") {

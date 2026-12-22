@@ -45,6 +45,7 @@ You can also ask the agent to read the saved file and work through it as a check
 - **Website caching.** Check that missing assets and unsatisfiable ranges return 404 and 416 with `Cache-Control: no-store`. Verify gzip bodies, successful transfers and Nginx error handler inheritance on staging and after each authorized deployment.
 - **Evidence.** Finish one representative activity, save and relaunch, briefly check other reachable content, measure memory and mobile performance, and document differences. Record what you could actually verify.
 - **Reproducible builds.** Document a clean checkout, self-hosting and offline desktop builds where selected. Exercise returning players, open tabs and Windows startup under Wine.
+- **Small fixes.** If you have already checked a small fix and ask the agent to release it, the prompt tells it to package and publish directly using that result. [Release rule](prompts/release.md)
 
 The builder includes the instructions and fictional examples. Supply your own game files and tools. Each project's feasibility depends on its formats, available evidence and the agent's environment.
 
