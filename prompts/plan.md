@@ -10,6 +10,8 @@ For multiple languages, propose a playful chooser before play. In [Laura’s Hap
 
 Include a gzip plan for startup and later loads. Identify code and whole-file assets likely to benefit, any archives or media that need original byte offsets, and how to compare transfer sizes, load times and decoding costs.
 
+Include a hosting check on staging and after each separately authorized deployment. On Nginx, any local `error_page` overrides inheritance of all parent mappings. Plan to preserve both 404 and 416 handlers. Require one `Cache-Control: no-store`, no `Expires` and accurate encoding on both errors. Include the 416 range total and compare successful 200 and 206 responses with the expected bytes and cache policy, with identity and gzip accepted.
+
 For 2D and 3D games, specify that F9 hides every on-screen element added by the port, including mute, settings, skip, FPS and touch controls. Preserve the original HUD and audio. A second press restores only currently applicable overlays allowed by the player’s settings. For skippable content, include a saved “Show skip button” toggle in the settings cogwheel, on by default. Require a check that E, Square and one tap still skip when the button is hidden by the setting, F9 or both.
 
 Return the findings, a ready-to-paste brief, and a one-line goal for an implementation agent. End after delivering the plan. Leave the game and project files untouched.

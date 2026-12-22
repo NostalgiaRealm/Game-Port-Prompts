@@ -41,6 +41,7 @@ You can also ask the agent to read the saved file and work through it as a check
 - **Language selection.** For multilingual games, build the chooser into a scene using the game’s own artwork. [Laura’s Happy Adventures](https://github.com/NostalgiaRealm/Lauras-Happy-Adventures/blob/v1.1.2/evidence/checks/v1.1.2/editions/en-GB/chooser.jpg) puts the language names on a chalkboard. A racing game might use roadside signs.
 - **On-screen controls.** A saved **Show skip button** setting lets players hide the button and keep skipping with E, Square or a tap. F9 hides every overlay added by the port, including mute, settings and FPS. Press F9 again to restore the overlays allowed by the player’s settings and the current scene.
 - **Loading speed.** Use gzip where it helps startup or scene changes. Check compressed and uncompressed responses, measure the effect on slower devices and keep seeking in archives and video working.
+- **Website caching.** Check that missing assets and unsatisfiable ranges return 404 and 416 with `Cache-Control: no-store`. Verify gzip bodies, successful transfers and Nginx error handler inheritance on staging and after each authorized deployment.
 - **Evidence.** Finish one representative activity, save and relaunch, briefly check other reachable content, measure memory and mobile performance, and document differences. Record what you could actually verify.
 - **Reproducible builds.** Document a clean checkout, self-hosting and offline desktop builds where selected. Exercise returning players, open tabs and Windows startup under Wine.
 
