@@ -56,7 +56,7 @@ export function compose(rules, options) {
     return sections.join("\n\n");
   }
 
-  sections.push(rules[task], rules.schedule);
+  sections.push(rules[task], rules.schedule, rules.quiet);
   if (task === "build") {
     sections.push(rules.editions, rules.recovery);
   } else {

@@ -1,6 +1,6 @@
 ## Check how the game plays
 
-Compare controls, timing, progression, saves and scene transitions against the supplied original. Keep fixed-aspect artwork and video proportional. Verify speech, music, effects and subtitles in the right scene and language. Listen for missing cues, loops, overlap and drift after skipping, pausing and resuming.
+Compare controls, timing, progression, saves and scene transitions against the supplied original. Keep fixed-aspect artwork and video proportional. Verify speech, music, effects and subtitles in the right scene and language. Check recordings from the silent output for missing cues, loops, overlap and drift after skipping, pausing and resuming.
 
 In 2D and 3D, remove artificial frame-rate limits by default wherever possible. Render as fast as the device and display allow. Keep game speed, physics and movement independent of drawing. Use the original simulation step or equivalent elapsed-time logic and interpolate motion when needed. Apply each input edge and scripted event once. Handle slow frames without skipping collisions and resume without a jump. Preserve authored animation, audio and video timing.
 
