@@ -62,7 +62,7 @@ export function compose(rules, options) {
   } else {
     sections.push("Compare documented language coverage with the packages.");
   }
-  sections.push(rules.screens, rules.chooser, rules.play);
+  sections.push(rules.screens, rules.chooser, rules.play, rules.controller);
   if (graphics === "three") sections.push(rules.graphics);
   if (graphics === "auto") {
     sections.push(rules.graphics.replace("## Check 3D rendering and in-game settings", "## For 3D gameplay only, check rendering and in-game settings"));
