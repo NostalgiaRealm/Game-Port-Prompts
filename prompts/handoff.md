@@ -6,4 +6,6 @@ Verify a fresh checkout with documented tools, locked dependencies and versioned
 
 Prepare a README, release notes, artifact paths, checksums and a real gameplay screenshot. Record the version, exact commands, test coverage, unresolved differences and any unverified platforms. Describe how to publish matching source, decompilation where permitted, binaries and a website update with rollback once authorized. Leave publication to a separate instruction.
 
+Run the screen comparison on the release candidate and fix every problem it reports. List the deliberate differences and the screens verified from code only in the README or release notes.
+
 Verify each requested outcome before marking the goal complete. If an external blocker remains, identify what is blocked, the evidence and what would unblock it.

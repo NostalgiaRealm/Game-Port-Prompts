@@ -14,9 +14,10 @@ Use the builder or tailor the appropriate [example](examples/) with their detail
 - [src/compose.mjs](src/compose.mjs) selects the sections and builds the saved-file goal. [src/examples.mjs](src/examples.mjs) provides fictional sample data for all three tasks.
 - [src/page.html](src/page.html), [src/style.css](src/style.css) and [src/ui.mjs](src/ui.mjs) provide the local form, text preview, clipboard and file download. Keep user input as text. Keep the builder usable offline with no external scripts, fonts, analytics or file uploads.
 - [tools/build.mjs](tools/build.mjs) combines these sources into [docs/index.html](docs/index.html) and writes [examples/](examples/). Regenerate outputs from the source files with Node.js 22 or later.
+- [tools/screens.mjs](tools/screens.mjs) is the screen check that generated prompts link to on the main branch. Keep it a single file without dependencies, and keep its cases, [the prompt section](prompts/screens.md) and [the guide](SCREENS.md) in step.
 
 ## Check a change
 
-Run `node tools/build.mjs`, then `node tools/build.mjs --check`. Check research, build and test in the browser, including an unknown graphics mode, 2D and 3D, browser only and desktop packages. Compare each sample with its downloaded text and the goal's file path. Check keyboard access, mobile width and a title containing punctuation and non-English text. The builder should work when opened from disk.
+Run `node tools/build.mjs`, then `node tools/build.mjs --check` and `node --test tools/screens.test.mjs`. Check research, build and test in the browser, including an unknown graphics mode, 2D and 3D, browser only and desktop packages. Compare each sample with its downloaded text and the goal's file path. Check keyboard access, mobile width and a title containing punctuation and non-English text. The builder should work when opened from disk.
 
 Use fictional examples. Keep personal notes, account permissions, game data, local paths and session identifiers out of published files. Public reference links are for research. Verify them before updating the catalog.
