@@ -14,6 +14,8 @@ Require full controller support, even when the original had none. List the game�
 
 Require that no test sound reaches the person using the computer. List the programs that will make sound, such as the original game, an emulator, Wine and each browser, and say how each is sent to an output without speakers. Headless Firefox and WebKit are not muted by default. The computer’s own volume, default output and other programs stay as they are. Include a check of the audio streams on the first run, and audio tests from recordings. Player builds keep their normal sound on.
 
+List developer tools, map selectors, unused levels and other hidden or unreleased content seen in the material, or say how to look for it. Require the port to document each find and offer what still works from a separate section in the settings cogwheel, off by default. Normal play must stay the regular game, with nothing extra visible and saves unaffected.
+
 For multiple languages, propose a playful chooser before play. In [Laura’s Happy Adventures](https://github.com/NostalgiaRealm/Lauras-Happy-Adventures/blob/v1.1.2/evidence/checks/v1.1.2/editions/en-GB/chooser.jpg), Laura presents a chalkboard with selectable language names. Identify a scene or object in this game’s own artwork and describe how players select each language by its own name. A generic dialog or drop-down alone fails this check. Include later switching and checks for focus, readability and touch targets on desktop and phones.
 
 Include a gzip plan for startup and later loads. Identify code and whole-file assets likely to benefit, any archives or media that need original byte offsets, and how to compare transfer sizes, load times and decoding costs.
