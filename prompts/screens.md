@@ -12,10 +12,21 @@ A menu can open, accept clicks and save the right number while showing the wrong
 - `full-list` and `longest-text`: lists with more rows than fit, at the top and the end after scrolling, and the longest allowed names, scores and messages.
 - `control-states`: selected, pressed, hovered and disabled controls.
 
-**Prefer the original drawing code.** Run the translated menu and drawing routines wherever possible. If host code replaces one, read the original routine for coordinates, order, alignment, spacing, clipping, fonts and state conditions. Add it to `replaced` in the list with a compared screen. Never substitute a plain dialog or invented layout for an original screen without recording it as a deliberate difference.
+**Record what each screen does.** Pictures cannot show a missing voice, a locked shop or a prize given twice. Read what the original runs when a form is created, shown, closed and clicked. Then write down the resulting values in the original and the port, and list both files under `behavior` in the same list. The check compares them. Answer these cases too.
+
+- `new-save`: everything stored for a new player, including money, owned items, locks and open levels. Create the player in the original and read its own save file. Never derive it from a screen or message.
+- `sounds`: each sound and spoken line that menus, results and rewards start or stop. Include files loaded by code at startup as well as those inside forms. Record the original's output to confirm them.
+- `given-once`: each prize, unlock and payment, counted again after Help and back, reopening the screen and a restart. Note which original code runs once and which runs every time a screen is shown.
+- `shop-and-locks`: what can be bought or opened at the start, with too little and with enough. A locked message in the data does not prove that the original ever shows it.
+- `old-save`: a save from each earlier release of the port. When a release stored wrong values, repair them on loading and keep the player's progress.
+- `unused-files`: original sounds, speech, pictures and texts that the original loads and the port never does. Fix or explain each one.
+
+A missing file or unknown sound name must report an error in test builds. Silence hides the fault. Matching values do not make a fault correct. If the original also repeats a prize or blocks progress, fix the port and record it as a deliberate difference.
+
+**Prefer the original drawing code.** Run the translated menu and drawing routines wherever possible. If host code replaces one, read the original routine for coordinates, order, alignment, spacing, clipping, transparency, button regions, fonts and state conditions. Add it to `replaced` in the list with a compared screen. Never substitute a plain dialog or invented layout for an original screen without recording it as a deliberate difference.
 
 **Check the ending as a player.** Take the game's own completed state from the recovered code. Confirm the last win stores it, then open the reward from the normal menus, after a restart and with a save from an earlier build. A correct value in the save does not prove the reward appears.
 
 Capture the port at the original resolution with its added overlays hidden and compare it with the original. Correct for known display effects such as gamma. Open the side-by-side images and look at them yourself. Drag, scroll and use every control once, and check that labels and click areas move with the picture. Repeat the comparison on the final build.
 
-The port is unfinished while the check reports a problem. In the final report, name every deliberate difference and every screen verified from code only.
+The port is unfinished while the check reports a problem. In the final report, name every deliberate difference, every screen verified from code only, and every behavior taken from code without a run.

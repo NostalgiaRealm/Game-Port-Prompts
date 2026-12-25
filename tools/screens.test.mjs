@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CASES, check, compare, decode, encode, template } from "./screens.mjs";
+import { BEHAVIOR, CASES, check, compare, decode, encode, template } from "./screens.mjs";
 
 // A 320 x 200 menu: a patterned background, a panel and a scrollbar thumb.
 function menu({ thumb = 40, panel = [60, 90, 200], shift = 0, noise = 0 } = {}) {
@@ -23,13 +23,16 @@ function project(change = () => {}) {
   const save = (name, image) => writeFileSync(join(folder, "screens", name + ".png"), encode(image));
   save("menu-original", menu());
   save("menu-port", menu({ noise: 9 }));
+  const write = (name, value) => writeFileSync(join(folder, name + ".json"), JSON.stringify(value));
+  for (const side of ["original", "port"]) write("start-" + side, { money: 0, karts: ["red"], shop: [1, 1, 0], heard: ["welcome"] });
   const list = {
     reference: "Comet Circuit 1.0 on Windows 98", port: "Browser build with the overlays hidden", gamma: 1,
     screens: [{ id: "menu", source: "FUN_00401000 menu form", how: "Start the game", reference: "screens/menu-original.png", port: "screens/menu-port.png" }],
     replaced: [{ original: "FUN_00401000", port: "source/menu.js", screens: ["menu"] }],
-    cases: Object.fromEntries(Object.keys(CASES).map(name => [name, ["menu"]]))
+    behavior: [{ id: "start", source: "FUN_00403000 new player", how: "Create a player and read the save", reference: "start-original.json", port: "start-port.json" }],
+    cases: Object.fromEntries([...Object.keys(CASES).map(name => [name, ["menu"]]), ...Object.keys(BEHAVIOR).map(name => [name, ["start"]])])
   };
-  change(list, save);
+  change(list, save, write);
   const file = join(folder, "screens.json");
   writeFileSync(file, JSON.stringify(list));
   const result = check(file, { out: join(folder, "out") });
@@ -43,6 +46,27 @@ test("a complete list with matching pictures passes", () => {
   const result = project();
   assert.deepEqual(result.problems, []);
   assert.equal(result.compared, 1);
+  assert.equal(result.same, 1);
+});
+test("a silent menu, a locked shop and a second prize fail with the values", () => {
+  const start = { money: 0, karts: ["red"], shop: [1, 1, 0], heard: ["welcome"] };
+  const port = (value, pattern) => fails(pattern, (list, save, write) => write("start-port", { ...start, ...value }));
+  port({ heard: [] }, /start: heard\.0: original "welcome", port nothing/);
+  port({ shop: [1, 0, 0] }, /start: shop\.1: original 1, port 0/);
+  port({ karts: ["red", "silver"] }, /start: karts\.1: original nothing, port "silver"/);
+});
+test("behavior needs recorded values from both sides", () => {
+  fails(/behavior: list what/, list => { delete list.behavior; });
+  fails(/port values are missing/, list => { delete list.behavior[0].port; });
+  fails(/same file/, list => { list.behavior[0].port = list.behavior[0].reference; });
+  fails(/port values are empty/, (list, save, write) => write("start-port", {}));
+  fails(/unknown behavior menu/, list => { list.cases.sounds = ["menu"]; });
+  const result = project((list, save, write) => {
+    write("start-port", { money: 50 });
+    list.behavior[0].difference = "The port gives new players some money";
+  });
+  assert.deepEqual(result.problems, []);
+  assert.equal(result.deliberate, 1);
 });
 test("PNG images survive a round trip", () => {
   const image = menu();
@@ -62,7 +86,7 @@ test("a wrong panel fails and writes a side-by-side image", () => {
   assert.deepEqual(result.written, ["menu.png"]);
 });
 test("each required case needs an answer", () => {
-  for (const name of Object.keys(CASES)) fails(new RegExp("case " + name), list => { delete list.cases[name]; });
+  for (const name of Object.keys({ ...CASES, ...BEHAVIOR })) fails(new RegExp("case " + name), list => { delete list.cases[name]; });
   assert.deepEqual(project(list => { list.cases.reward = { none: "The game has no ending" }; }).problems, []);
   fails(/unknown screen/, list => { list.cases.reward = ["diploma"]; });
 });
@@ -89,10 +113,10 @@ test("an explained difference is reported", () => {
   assert.equal(result.deliberate, 1);
 });
 test("the empty template does not pass", () => {
-  assert.ok(Object.keys(template().cases).length === Object.keys(CASES).length);
+  assert.ok(Object.keys(template().cases).length === Object.keys({ ...CASES, ...BEHAVIOR }).length);
   assert.ok(project(list => Object.assign(list, template())).problems.length > 10);
 });
 test("the prompt names every required case", () => {
   const rule = readFileSync(new URL("../prompts/screens.md", import.meta.url), "utf8");
-  for (const name of Object.keys(CASES)) assert.ok(rule.includes("`" + name + "`"), name);
+  for (const name of Object.keys({ ...CASES, ...BEHAVIOR })) assert.ok(rule.includes("`" + name + "`"), name);
 });

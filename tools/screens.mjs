@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Compare every screen of a game port with the original, using a list that
-// cannot leave out the parts ports usually miss. Node.js 22.2 or later, no packages.
+// Compare every screen of a game port with the original, and what those screens
+// do, using a list that cannot leave out the parts ports usually miss.
+// Node.js 22.2 or later, no packages.
 //
 //   node screens.mjs init docs/screens.json     write a list to fill in
 //   node screens.mjs check docs/screens.json    compare, exit 1 on any gap
@@ -27,6 +28,16 @@ export const CASES = {
   "full-list": "every list with more rows than fit, at the top and the end",
   "longest-text": "the longest names, scores and messages allowed",
   "control-states": "selected, pressed, hovered and disabled controls"
+};
+
+// Answered with ids from "behavior": values recorded from the original and the port.
+export const BEHAVIOR = {
+  "new-save": "everything stored for a new player, including money, owned items, locks and open levels",
+  "sounds": "each sound and spoken line that menus, results and rewards start or stop",
+  "given-once": "each prize, unlock and payment, counted again after Help and back, reopening and a restart",
+  "shop-and-locks": "what can be bought or opened at the start, with too little and with enough",
+  "old-save": "a save from each earlier release of the port, opened in this build",
+  "unused-files": "original sounds, speech, pictures and texts that the original loads and the port never does"
 };
 
 const paeth = (a, b, c) => {
@@ -167,6 +178,18 @@ function sideBySide(reference, port, mask) {
   return encode({ width: width * 3, height, rgb });
 }
 
+// The first place where two recorded values differ, or undefined.
+export function differs(a, b, at = "") {
+  const kind = v => v === null ? "null" : Array.isArray(v) ? "array" : typeof v;
+  const show = v => v === undefined ? "nothing" : JSON.stringify(v).slice(0, 60);
+  if (kind(a) !== kind(b) || (kind(a) !== "object" && kind(a) !== "array"))
+    return Object.is(a, b) ? undefined : `${at || "value"}: original ${show(a)}, port ${show(b)}`;
+  for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const found = differs(a[key], b[key], at ? `${at}.${key}` : key);
+    if (found) return found;
+  }
+}
+
 const said = text => typeof text === "string" && text.trim().length > 7 && !/^(todo|tbd|reason)/i.test(text.trim());
 
 export function check(file, { out } = {}) {
@@ -220,11 +243,40 @@ export function check(file, { out } = {}) {
     } catch (error) { wrong(error.message); }
   }
 
-  for (const [name, meaning] of Object.entries(CASES)) {
+  // A picture cannot show a missing voice, a locked shop or a prize given twice.
+  const acts = new Set();
+  let same = 0;
+  if (!Array.isArray(list.behavior)) bad("behavior: list what the original's screens do, with recorded values");
+  for (const act of list.behavior || []) {
+    const { id } = act, wrong = text => bad(`${id}: ${text}`);
+    if (!id || acts.has(id) || seen.has(id)) { bad(`${id || "a behavior"}: needs a unique id`); continue; }
+    acts.add(id);
+    if (!said(act.source)) wrong("source: name the original function that does it");
+    if (!said(act.how)) wrong("how: describe the steps and what was recorded");
+    if (act.difference !== undefined && !said(act.difference)) wrong("difference: explain the deliberate change");
+    const values = [];
+    for (const key of ["reference", "port"]) {
+      const path = act[key] && join(folder, act[key]);
+      if (!path || !existsSync(path)) { wrong(`${key} values are missing${act[key] ? ": " + act[key] : ""}`); continue; }
+      try {
+        const value = JSON.parse(readFileSync(path, "utf8"));
+        if (value === null || typeof value !== "object" || !Object.keys(value).length) wrong(`${key} values are empty`);
+        else values.push(value);
+      } catch { wrong(`${key} values are not JSON`); }
+    }
+    if (values.length < 2) continue;
+    if (resolve(folder, act.reference) === resolve(folder, act.port)) { wrong("the original and port values are the same file"); continue; }
+    const found = differs(...values);
+    if (!found) { same++; lines.push(`same       ${id}${said(act.evidence) ? ": original from code, " + act.evidence : ""}`); }
+    else if (said(act.difference) && ++deliberate) lines.push(`deliberate ${id}: ${act.difference}`);
+    else wrong(found);
+  }
+
+  for (const [cases, known, word] of [[CASES, seen, "screen"], [BEHAVIOR, acts, "behavior"]]) for (const [name, meaning] of Object.entries(cases)) {
     const answer = list.cases?.[name];
     if (said(answer?.none)) lines.push(`not in game ${name}: ${answer.none}`);
-    else if (!Array.isArray(answer) || !answer.length) bad(`case ${name}: list the screens showing ${meaning}, or give { "none": "reason" }`);
-    else for (const id of answer) if (!seen.has(id)) bad(`case ${name}: unknown screen ${id}`);
+    else if (!Array.isArray(answer) || !answer.length) bad(`case ${name}: list the ${word} ids for ${meaning}, or give { "none": "reason" }`);
+    else for (const id of answer) if (!known.has(id)) bad(`case ${name}: unknown ${word} ${id}`);
   }
   // Host code that took over original drawing is where ports go wrong.
   if (!Array.isArray(list.replaced)) bad("replaced: list each original drawing or menu function rewritten by hand, or []");
@@ -232,7 +284,7 @@ export function check(file, { out } = {}) {
     if (!said(item.original) || !said(item.port)) bad("replaced: name the original function and the port's file");
     else if (!(item.screens || []).some(id => seen.get(id))) bad(`replaced ${item.original}: needs a compared screen`);
   }
-  return { problems, lines, compared, codeOnly, deliberate, total: list.screens?.length || 0 };
+  return { problems, lines, compared, same, codeOnly, deliberate, total: list.screens?.length || 0, acts: acts.size };
 }
 
 export const template = () => ({
@@ -244,7 +296,11 @@ export const template = () => ({
     reference: "screens/original/main-menu.png", port: "screens/port/main-menu.png", ignore: []
   }],
   replaced: [{ original: "TODO address or name", port: "TODO source file", screens: ["main-menu"] }],
-  cases: Object.fromEntries(Object.keys(CASES).map(name => [name, []]))
+  behavior: [{
+    id: "new-player", source: "TODO original function that creates a player", how: "TODO steps, and which values were written down",
+    reference: "behavior/original/new-player.json", port: "behavior/port/new-player.json"
+  }],
+  cases: Object.fromEntries(Object.keys({ ...CASES, ...BEHAVIOR }).map(name => [name, []]))
 });
 
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -257,7 +313,7 @@ if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.me
     const at = rest.indexOf("--out"), result = check(file, { out: at < 0 ? undefined : rest[at + 1] });
     for (const line of result.lines) console.log(line);
     for (const text of result.problems) console.error("PROBLEM    " + text);
-    console.log(`${result.compared} of ${result.total} screens compared, ${result.deliberate} deliberately different, ${result.codeOnly} from code only, ${result.problems.length} problems`);
+    console.log(`${result.compared} of ${result.total} screens compared, ${result.same} of ${result.acts} behaviors the same, ${result.deliberate} deliberately different, ${result.codeOnly} from code only, ${result.problems.length} problems`);
     process.exitCode = result.problems.length ? 1 : 0;
   } else {
     console.error("Usage: node screens.mjs init|check docs/screens.json [--out folder]");
