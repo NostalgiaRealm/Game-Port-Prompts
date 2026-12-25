@@ -145,6 +145,26 @@ If the game prints, check the browser or system print dialog, document layout, c
 
 Record every difference in `docs/functional-parity.md` with the edition, platform, reproduction steps, expected and observed behavior, impact and evidence. Include deliberate changes and inherited bugs. When authorized to fix defects, correct every one found, including crashes, deadlocks and softlocks. Preserve intended mechanics. Add a regression check, replay through the next milestone and verify save and reload where applicable. Keep unresolved issues open.
 
+## Check the pictures between the game's steps
+
+A port that draws more often than the original game updates has to invent the pictures in between. It moves each object from its previous place to its new one, so it must know which object is which. Matching them by drawing order fails when the game sorts by distance. Two identical mushrooms then swap places for one picture and appear to flicker. Screenshots of whole steps look perfect, and speed and timing tests pass too.
+
+If the port interpolates drawing in any way, build it to these rules:
+
+- Link each object to its previous step by an identity from the game, such as its address or ID. If only the drawing calls are available, find the camera movement first, then match equal drawings by the nearest expected place. Never use drawing order or list position alone.
+- Compare everything that decides where a drawing lands, including viewport, projection and render target. Effect passes such as glow and shadows can look alike and still differ there.
+- Match meshes the game rebuilds every step, such as butterflies, particles and shadows, by looks and place. Keep the old mesh until the last in-between picture is drawn.
+- Match lights, colors and texture movement along with the position.
+- Let an object without a counterpart move along with the scene. Do not slide it in from another object's place. Draw camera cuts, teleports and scene changes without blending.
+
+Add an automatic check, for example `tools/test/flicker.mjs`. Hold the simulation and draw each step at its start, halfway and at its end while the player walks or drives past repeated objects. Compare the halfway picture with both ends in small blocks, allowing for movement. Report blocks where something appears that neither end shows nearby, and blocks where light or color flares up. Name the step and save its three pictures. Turn the camera during the route and include effects, transparent objects and small moving creatures.
+
+Run at least 300 steps in every level or scene that loads cheaply, and a longer route in the first level in each tested browser. Open the pictures of the worst steps yourself. A glint or an object close to the camera can be real, so explain what you accept instead of raising the limit until the check passes. Prove that the check works by running it with drawing-order matching or an older faulty build. It must fail there. Repeat it after every change to rendering and on the release build.
+
+A port that draws only whole steps does not need this check. Record that in `docs/functional-parity.md`. When testing without permission to edit, record play at 60 FPS or higher and look at the separate frames.
+
+One GameCube port passed its screen, timing and browser checks and was released with this fault. The player saw flickering mushrooms in the first level. A check like this marked 117 of 786 steps on one short walk, and also exposed a flaring glow and shaking butterflies. After matching by place it passed in all 22 levels, and the few marks left were real glints and close objects.
+
 ## Check content counts against fixed tables
 
 Old games keep fixed-size tables in memory. An official update, add-on, unlock or edition can add a car, character or level that some tables have no room for. The game then overwrites whatever lies behind the table and fails later, somewhere unrelated. Recompiled code repeats this fault, and WebAssembly does not stop it because the address is still inside the game's memory.
@@ -206,7 +226,7 @@ Run the project's existing checks for loading, archive reads, rendering, sound, 
 
 Play one representative level or activity to completion from a fresh start using real controls. Include a loss and retry where supported. Check pause, settings, resume, fullscreen and resize. Earn progress, save, exit and relaunch. Confirm that progress and settings survive. Briefly enter other easily reached levels, rooms and editions to check visuals, audio and input. Reserve exhaustive runs for an explicit request. This limit applies to playing levels. The screen comparison still covers every menu, dialog, result and ending.
 
-Replay a short route from the same state with identical timed inputs at the original rate, 60 FPS and 120 FPS or higher where available. Include a dropped frame, uneven frame times and pause/resume. Compare distance, turning or jumps, collisions, controls, timers and audio sync at equal elapsed play time. Measure presentation FPS and frame times separately from simulation ticks. Check for distinct frames in motion. Record real and simulated rates separately and explain any remaining limit. For builds, fix regressions and replay the failing sequence with rendering unlocked on the final targets.
+Replay a short route from the same state with identical timed inputs at the original rate, 60 FPS and 120 FPS or higher where available. Include a dropped frame, uneven frame times and pause/resume. Compare distance, turning or jumps, collisions, controls, timers and audio sync at equal elapsed play time. Measure presentation FPS and frame times separately from simulation ticks. Check for distinct frames in motion. Record real and simulated rates separately and explain any remaining limit. If the port draws between simulation steps, run the flicker check on the same route. For builds, fix regressions and replay the failing sequence with rendering unlocked on the final targets.
 
 Measure peak live allocations during the heaviest transition. Compare the peak with heap and allocator limits. Repeat the same activity several times in one session, measuring live bytes and media caches at the same idle point. Check that freed space gets reused. Report remaining headroom, growth and any uncertainty about reaching the ending.
 
