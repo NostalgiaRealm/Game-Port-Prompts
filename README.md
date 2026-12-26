@@ -36,6 +36,7 @@ You can also ask the agent to read the saved file and work through it as a check
 ## What the prompts cover
 
 - **Research and reuse.** Search alternate titles and existing ports, including Nostalgia Realm’s GitHub and GitLab projects. Check compatible tools, script readers and controls before writing replacements. [Reference projects](REFERENCES.md)
+- **Forks, credit and licenses.** A port that builds on someone's project becomes a fork of it, names the authors clearly and ships the license text in the web version and every download. [Rule](prompts/handoff.md)
 - **Original game behavior.** Use games and material you own or have permission to work with. Inventory supplied editions, recover the original program first, and prefer build-time translation to WebAssembly for native x86. Verify real gameplay early.
 - **Every screen compared.** Photograph the original first, then compare each menu, dialog, list and ending with the port, including a completed save. A [small script](SCREENS.md) fails when a screen is wrong or left out. It also compares what those screens do, such as speech, prizes, shop locks and the first save. You can use it for any port.
 - **Added content that doesn't fit.** An official update can add a car or level that the original tables have no room for, which crashes the game much later. The agent compares the number of cars, characters and levels with every table they use and checks the memory behind it. [Rule](prompts/tables.md)
