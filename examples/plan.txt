@@ -65,4 +65,4 @@ For 2D and 3D games, specify that F9 hides every on-screen element added by the 
 
 Return the findings, a ready-to-paste brief, and a one-line goal for an implementation agent. End after delivering the plan. Leave the game and project files untouched.
 
-Include the clean source build, independent static hosting and a real gameplay check in the brief. Cover browser cache upgrades, slow Android loading and a minimum of 30 FPS at 800×360 CSS pixels, DPR 2 and 8× CPU slowdown. Plan one complete representative activity with save and relaunch, a heap growth check and brief checks of other reachable content.
+Include the clean source build, independent static hosting and a real gameplay check in the brief. Cover browser cache upgrades, web hosts that refuse downloads or cut them short, slow Android loading and a minimum of 30 FPS at 800×360 CSS pixels, DPR 2 and 8× CPU slowdown. Plan one complete representative activity with save and relaunch, a heap growth check and brief checks of other reachable content.
