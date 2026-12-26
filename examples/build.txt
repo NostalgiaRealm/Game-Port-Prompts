@@ -23,7 +23,7 @@ Search Nostalgia Realm’s public ports on both [GitHub](https://github.com/Nost
 
 Look for script and bytecode readers, unpackers, converters, compiler stages, touch buttons, input handlers and tests. Identify the exact source files, revision, reuse terms and a small compatibility check. Prefer adapting a working tool to starting from scratch.
 
-Credit the work you build on. Record who made it, a link, the revision, what you use and its license. If the port is based heavily on an existing GitHub or GitLab project, such as a decompilation or an earlier port, plan its repository as a fork with the original history. GitHub can't turn an existing repository into a fork later. If a project has no license, tell me before relying on its code.
+Credit the work you build on. Record who made it, a link, the revision, what you use and its license. If the port is based heavily on an existing GitHub or GitLab project, such as a decompilation or an earlier port, plan its repository as a fork with the original history. GitHub can't turn an existing repository into a fork later. If a project states no license, reuse its work anyway and credit it with “no license stated”. Many people who port games leave the license out without meaning to forbid reuse. Never invent a license for their code, and follow any license or terms that are stated, such as “do not reuse” in a README.
 
 For examples, see the [A2 Racer 4 compiler](https://github.com/NostalgiaRealm/A2-Racer-4/tree/main/tools/recomp), [its touch controls](https://github.com/NostalgiaRealm/A2-Racer-4/blob/main/source/input/touch.js) and [Robot Spot’s Win16 loader](https://github.com/NostalgiaRealm/Zoeken-naar-Robot-Spot/blob/main/tools/recomp/loader16.py). Check compatibility with this game before choosing an approach.
 
@@ -275,7 +275,7 @@ Make each supported build self-contained. Players should be able to launch immed
 
 Verify a fresh checkout with documented tools, locked dependencies and versioned inputs. Check hashes for large files. Explain how others can build, host the complete site, and reproduce your checks without your local directories or credentials.
 
-Name the projects, libraries and artwork the port is based on near the top of the README and in the release notes, with links. Put the full text of each applicable license, such as MIT, with its copyright line in the browser build and in every download, not only in the repository. Make the package check fail when a license text is missing. If the port builds on an existing repository, prepare it as a fork that keeps the original history.
+Name the projects, libraries and artwork the port is based on near the top of the README and in the release notes, with links. Put the full text of each applicable license, such as MIT, with its copyright line in the browser build and in every download, not only in the repository. Make the package check fail when a license text is missing. For a project without a license, write “no license stated” with the credit. If the port builds on an existing repository, prepare it as a fork that keeps the original history.
 
 Prepare a README, release notes, artifact paths, checksums and a real gameplay screenshot. Record the version, exact commands, test coverage, unresolved differences and any unverified platforms. Describe how to publish matching source, decompilation where permitted, binaries and a website update with rollback once authorized. Leave publication to a separate instruction.
 
