@@ -5,7 +5,7 @@ Fill the viewport from ultrawide displays to portrait phones. On resize, fullscr
 Prevent flickering surfaces and shimmering textures.
 
 - If the original uses a fixed 16-bit Z-buffer, raise it to at least 24 bits in every buffer, including MSAA, scaled, mirror and shadow buffers. In WebGL 2 request `DEPTH_COMPONENT24` and check `DEPTH_BITS` of the browser's own buffer. Draw the same pictures with 16 bits, the port's own depth and 32 bits. The port's own should match 32 bits.
-- Turn on 16× anisotropic filtering with mipmaps by default for the 3D world. Use the smaller of 16 and the device's maximum. Without support, fall back to normal filtering without an error, and test that fallback. Leave HUD, text, menus, video and deliberately unfiltered pixel art alone.
+- Turn on 16× anisotropic filtering with mipmaps by default for the 3D world. Use the smaller of 16 and the device's maximum. Without support, fall back to normal filtering without an error. Leave it off in WebKit, the engine of Safari and most iPhone and iPad browsers, which can report 16× and then need seconds for one picture. Test that fallback, and compare the frame rate in every browser with the build before the change. Leave HUD, text, menus, video and deliberately unfiltered pixel art alone.
 
 Group the port’s added controls in one localized in-game cogwheel menu.
 

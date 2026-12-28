@@ -51,7 +51,7 @@ export function compose(rules, options) {
       sections.push("Include offline personal builds for Windows, Linux and macOS. Require a visible first frame before input on cold and saved-profile Wine launches, with native Windows evidence recorded separately.");
     }
     if (graphics !== "flat") {
-      sections.push("For 3D gameplay, include responsive framing, a 0.25×–5× render scale in 0.25× steps, MSAA Off/2×/4×/8×, and a Show FPS counter toggle in the settings cogwheel. Require a Z-buffer of at least 24 bits in every buffer, and 16× anisotropic filtering with mipmaps on by default, with a fallback for devices without it.");
+      sections.push("For 3D gameplay, include responsive framing, a 0.25×–5× render scale in 0.25× steps, MSAA Off/2×/4×/8×, and a Show FPS counter toggle in the settings cogwheel. Require a Z-buffer of at least 24 bits in every buffer, and 16× anisotropic filtering with mipmaps on by default, with a fallback for WebKit and devices without it.");
     }
     return sections.join("\n\n");
   }
