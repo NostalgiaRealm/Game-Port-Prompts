@@ -109,7 +109,9 @@ When the port offers multiple languages, give players a playful choice before th
 
 Give each language a direct, accessible control labeled in its own language. Distinguish regional editions in text. Keep choices easy to read and let players switch later without losing progress. Skip the chooser when only one language is available.
 
-Compare the rendered chooser with an original game screen. Capture desktop and phone layouts in portrait and landscape. Check long names, visible focus, touch targets, rotation and selection with mouse, keyboard, touch and supported controllers. Launch each language, switch back and verify the edition’s text, speech, movies and saves.
+With two or more languages, show the chooser on every start, on the web and in every desktop app, also for returning players. A saved choice, the system language or a language in the address only puts the focus on that language, and one press confirms it. Only switching inside the running game goes past the chooser. If that needs a reload, pass the choice in `sessionStorage` and remove it once read. Links to the game use its plain address. A finished port once had a good chooser that nobody saw, because the links to it named a language.
+
+Compare the rendered chooser with an original game screen. Capture desktop and phone layouts in portrait and landscape. Check long names, visible focus, touch targets, rotation and selection with mouse, keyboard, touch and supported controllers. Start with an empty profile, with one that has already chosen and with a language in the address. The chooser must appear each time. Launch each language, switch back and verify the edition’s text, speech, movies and saves.
 
 ## Check how the game plays
 
