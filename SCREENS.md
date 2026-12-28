@@ -6,6 +6,8 @@ It exists because a finished port passed its tests while three things were broke
 
 Another port looked right and still had faults in what its menus did. None of the spoken lines played. Cars that are for sale from the start were locked, because the port stored a new player with the wrong values. Opening Help on a prize screen gave the prize again. A player found the first two after release. That is why the list also asks for `behavior`.
 
+A third port took a boat away again after the next win, but only in some languages, and its ceremony promised boats that did not exist. It also gave every new player the same name, because the original asked for it in its installer. The cases `every-win` and `player-name` cover this. A game that needs no name answers `player-name` with `none`. See the [Grachten Racer check](https://github.com/NostalgiaRealm/Grachten-Racer/blob/v1.0.3/tools/check-unlocks.mjs), which wins every championship in each game and language.
+
 ## Use it
 
 It is one file for Node.js 22.2 or later. Copy it into the port’s `tools/` folder.
@@ -61,7 +63,7 @@ Use the same steps and names on both sides. The first difference is printed with
 
 ## Update an older list
 
-Lists made before `behavior` existed report it as missing with the new script. Add it when you next change that port’s menus, or keep the copy of the script the port already has.
+Lists made before `behavior`, `every-win` or `player-name` existed report them as missing with the new script. Add them when you next change that port’s menus, or keep the copy of the script the port already has.
 
 ## What it does not prove
 

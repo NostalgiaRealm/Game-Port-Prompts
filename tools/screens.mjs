@@ -33,8 +33,10 @@ export const CASES = {
 // Answered with ids from "behavior": values recorded from the original and the port.
 export const BEHAVIOR = {
   "new-save": "everything stored for a new player, including money, owned items, locks and open levels",
+  "player-name": "only if the game asks for a name or shows it: a new player types one before the main menu, never empty or a stand-in",
   "sounds": "each sound and spoken line that menus, results and rewards start or stop",
   "given-once": "each prize, unlock and payment, counted again after Help and back, reopening and a restart",
+  "every-win": "what the player owns after winning each stage in order, in every edition, and what each ceremony promises",
   "shop-and-locks": "what can be bought or opened at the start, with too little and with enough",
   "old-save": "a save from each earlier release of the port, opened in this build",
   "unused-files": "original sounds, speech, pictures and texts that the original loads and the port never does"
