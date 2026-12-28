@@ -135,6 +135,15 @@ Compare controls, timing, progression, saves and scene transitions against the s
 
 In 2D and 3D, remove artificial frame-rate limits by default wherever possible. Render as fast as the device and display allow. Keep game speed, physics and movement independent of drawing. Use the original simulation step or equivalent elapsed-time logic and interpolate motion when needed. Apply each input edge and scripted event once. Handle slow frames without skipping collisions and resume without a jump. Preserve authored animation, audio and video timing.
 
+Check for uneven motion too. A car or object can have the right speed and still stutter or lag behind the camera, often through a fault in the original that low frame rates used to hide. Look for each of these and fix it:
+
+- A follow camera that moves a fixed rate times the picture's time toward its place, so its distance changes with every longer or shorter picture. Keep the distance equal at a steady speed.
+- Uneven time steps. Take the step from the display's frame time and let every clock the game reads agree with it.
+- Clocks kept as 32-bit floats, which get coarser the longer the game runs: about 0.5 ms after two hours and 2 ms after six. Use 64 bits, or subtract before rounding.
+- Smallest or largest steps that change the game's speed on fast or slow displays, and amounts applied once per picture, such as smoothing, particles, wheels, lights and shaking.
+
+Record an object's place in every picture at a steady speed, at 30, 60, 144 and 240 FPS and with uneven picture times. Measure the jump per picture, not only the speed. Repeat with the game's clock moved 2 and 6 hours forward. Make sure the check fails on the uncorrected build.
+
 Check keyboard, pointer, controller and touch input. For the browser target, test Android Chrome in both orientations and rotate during play. Keep controls within reach and clear of the HUD, screen cutouts and each other. Check hit areas, simultaneous actions and release after a cancelled touch.
 
 Investigate controller vibration in the original game and console releases of the same title. If any version supports rumble, implement it on capable controllers even when the PC original lacks it. Record the reference edition. Match verified events, timing, duration, strength and motor patterns where possible. Use the active player’s controller and respect their vibration setting. Stop effects on pause, focus loss, disconnect and exit. Preserve play on unsupported devices. Check a triggering event, a quiet action and reconnecting with a real controller when available. Distinguish physical feedback from simulated calls in the report.
@@ -217,6 +226,11 @@ Check normal play and all menus with a fresh profile and confirm nothing hidden 
 ## Check 3D rendering and in-game settings
 
 Fill the viewport from ultrawide displays to portrait phones. On resize, fullscreen changes and rotation in either direction, update render targets, camera projection, culling, HUD layout and input coordinates together. Preserve proportions and progress. Check coverage and alignment during play, with settings open and after resuming.
+
+Prevent flickering surfaces and shimmering textures.
+
+- If the original uses a fixed 16-bit Z-buffer, raise it to at least 24 bits in every buffer, including MSAA, scaled, mirror and shadow buffers. In WebGL 2 request `DEPTH_COMPONENT24` and check `DEPTH_BITS` of the browser's own buffer. Draw the same pictures with 16 bits, the port's own depth and 32 bits. The port's own should match 32 bits.
+- Turn on 16× anisotropic filtering with mipmaps by default for the 3D world. Use the smaller of 16 and the device's maximum. Without support, fall back to normal filtering without an error, and test that fallback. Leave HUD, text, menus, video and deliberately unfiltered pixel art alone.
 
 Group the port’s added controls in one localized in-game cogwheel menu.
 
