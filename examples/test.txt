@@ -193,6 +193,22 @@ Square (Xbox X) skips while something can be skipped and may have another action
 
 Compare the finished mapping with the list of original controls. Then use only the controller to launch the game, choose a language, enter a name if asked, play a representative part, pause, change a setting, save, exit and relaunch. In pointer scenes include a small target, a drag and the screen edges. Connect and disconnect during play and while holding a button. Report simulated controllers separately from real hardware.
 
+## Let a finger move the cursor in pointer games
+
+Apply this to every game, or part of a game, that is played with a mouse pointer. Small objects are hard to hit with a finger on a phone. On touch devices, make a finger work as a touchpad with a visible cursor by default. Direct control games keep their own touch controls.
+
+- **Slide to move.** The whole screen is a touchpad, including the black areas beside the picture. Sliding moves a visible cursor from where it is, not to the finger. Slow movement is precise and fast movement crosses the picture. Lifting the finger leaves the cursor in place.
+- **Tap to click.** A tap clicks where the cursor is, not where the finger is. Send the move, press and release through the game’s normal mouse input, and hold the press long enough for games that poll the button. One tap still skips one line or movie.
+- **Hold to drag.** Holding still for about 0.4 seconds presses the button, sliding then drags and lifting releases. Show that the button is held, for example with a ring around the cursor. Do not use tap-then-slide, because its first tap already clicks.
+- **Explain it at the first touch.** Show a short localized explanation. Until the player’s first slide, a tap in the game only shows it and clicks nothing, because the cursor may rest on a choice. A movie can still be skipped. Remember that the player has learned it.
+- **Setting.** Offer a localized toggle in the settings cogwheel, such as “Touch: your finger moves the mouse cursor”, on by default for touch. Turned off, the finger taps and drags the objects themselves. Players with settings from an earlier release get the new default too. Let the cursor speed setting cover both finger and controller.
+- **Cursor.** Show the game’s own cursor with its exact hot spot, from the start of a touch session. Follow the game when it changes or hides its cursor. F9 leaves the cursor visible, because the game cannot be played without it. A mouse or controller takes over at once.
+- **Release cleanly.** A cancelled touch, pause, focus loss or three-finger gesture releases the button without a click. A second finger does not move the cursor.
+
+[Kolder Keuken](https://github.com/NostalgiaRealm/Grote-Groene-Muizen-Kolder-Keuken/tree/v1.1.0) has a working example: [the gestures](https://github.com/NostalgiaRealm/Grote-Groene-Muizen-Kolder-Keuken/blob/v1.1.0/source/web/touch-cursor.js), which hold no game rules, and [the check](https://github.com/NostalgiaRealm/Grote-Groene-Muizen-Kolder-Keuken/blob/v1.1.0/tools/check-touch.mjs).
+
+In Chromium, Firefox and WebKit, check that the cursor is visible before the first touch, that sliding moves both the game’s pointer and the drawn cursor without clicking, that a tap hits a small object, that hold and slide drags something, that an interruption releases the button, and that the setting works when turned off and with settings from an earlier release. Repeat sliding and tapping with real screen touches on Android in both orientations. Name the drag games that were not tried with a finger.
+
 ## Put hidden and unreleased content behind the settings cogwheel
 
 The finished port should feel like the regular game. If the original also contains developer tools or things that were never released, players who want to explore them should be able to, without anyone else running into them.
