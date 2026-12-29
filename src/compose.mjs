@@ -46,9 +46,9 @@ export function compose(rules, options) {
 
   if (task === "plan") {
     sections.push(rules.plan);
-    sections.push("Include the clean source build, independent static hosting and a real gameplay check in the brief. Cover browser cache upgrades, web hosts that refuse downloads or cut them short, slow Android loading and a minimum of 30 FPS at 800×360 CSS pixels, DPR 2 and 8× CPU slowdown. Plan one complete representative activity with save and relaunch, a heap growth check and brief checks of other reachable content. Include a check that objects do not stutter against the camera, at several frame rates and after hours of play, and list the original clocks and camera rates it depends on.");
+    sections.push("Include the clean source build, independent static hosting and a real gameplay check in the brief. Cover browser cache upgrades, web hosts that refuse downloads or cut them short, slow Android loading and a reading of the processor time per picture at normal speed, where 4 ms or less on the busiest thread is enough for slow phones. Plan one browser during development and one full round of browsers, Android and packages on the release build. Plan one complete representative activity with save and relaunch, a heap growth check and brief checks of other reachable content. Include a check that objects do not stutter against the camera, at several frame rates and after hours of play, and list the original clocks and camera rates it depends on.");
     if (desktop) {
-      sections.push("Include offline personal builds for Windows, Linux and macOS. Require a visible first frame before input on cold and saved-profile Wine launches, with native Windows evidence recorded separately.");
+      sections.push("Include offline personal builds for Windows, Linux and macOS. The macOS apps can be built and signed ad hoc on Linux. Require a visible first frame before input on cold and saved-profile Wine launches, with native Windows evidence recorded separately.");
     }
     if (graphics !== "flat") {
       sections.push("For 3D gameplay, include responsive framing, a 0.25×–5× render scale in 0.25× steps, MSAA Off/2×/4×/8×, and a Show FPS counter toggle in the settings cogwheel. Require a Z-buffer of at least 24 bits in every buffer, and 16× anisotropic filtering with mipmaps on by default, with a fallback for WebKit and devices without it.");
@@ -58,7 +58,7 @@ export function compose(rules, options) {
 
   sections.push(rules[task], rules.schedule, rules.quiet);
   if (task === "build") {
-    sections.push(rules.editions, rules.recovery);
+    sections.push(rules.editions, rules.reuse, rules.recovery);
   } else {
     sections.push("Compare documented language coverage with the packages.");
   }

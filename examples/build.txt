@@ -72,6 +72,19 @@ Offer all supported languages in one build. Preserve regional logic, fonts, text
 
 Compare unpacked files and ranges within archives. Identify shared content by hash, keep one copy, and map each edition to its resources. Verify the reconstructed files and measure size savings. Tune compression for startup time, memory and decoding cost. Preserve audio loops, image quality and original data where exact bytes matter.
 
+## Leave reusable work for the next port
+
+Write this port so that the next one can use its general parts. Look first at what my earlier ports and the reference projects already offer, and start from the newest working version of each part.
+
+- **Keep general code apart from game code.** A part that another game could need gets its own file. Think of a loader, a decoder, a layer for a Windows library, touch controls, saves or downloads. It contains no names, addresses, paths or texts from this game. The game passes those in. Start the file with a few lines saying what it does, what it needs and where it came from.
+- **Build one test kit.** Put the general checks in `tools/kit/`: a local web server, starting the browsers, refused and shortened downloads, a website update, Android, Wine and the desktop packages. Put this game's own steps in one small file, such as how to start, play, save and recognize progress. The same steps then serve every check, and a new port only writes that one file. If an earlier port has such a kit, copy it and improve it.
+- **Write down what was learned.** Keep `docs/reuse.md`. For each reusable part, say what it solves, which files it needs, how to use it in another game and how to check it. Add facts about the engine and file formats, causes of difficult bugs and approaches that failed.
+- **Keep it small.** Separate a part while you write it, or when a second game needs it. Do not build a framework for games that do not exist yet, and do not rewrite working code only to make it general.
+
+Each port keeps its own copy of what it uses, so that its source builds on its own. Keep the credits and licenses with every copied part. In the final report, list the parts the next port can use and any improvement that belongs in an earlier port's copy. Leave the other projects unchanged.
+
+Two ports show what this saves. [Kloontje](https://github.com/NostalgiaRealm/Kloontjes-Ce-De-Rom/tree/main/source/host) and [Action Man](https://github.com/NostalgiaRealm/Action-Man-Jungle-Storm/tree/main/source/host) use nearly the same layer for Windows programs, although one is a Director game and the other an action game.
+
 ## Recover the original program before porting it
 
 Work on copies of the supplied game files. Preserve the originals and index their paths, versions and hashes. Complete the decompilation in `original-game-decompiled/` before implementing the host or starting recompilation. Cover every distinct executable, game module, authored script, bytecode file and scene that drives play. Identify supporting installers and libraries. Map entry points, callbacks, imports, addresses, script offsets and resource IDs to the inputs. Label reconstructed code and unresolved behavior explicitly.
@@ -243,7 +256,9 @@ Apply and remember choices immediately. Test 0.25×, 0.75×, 1×, 2× and 5×, e
 
 ## Verify real play and memory use
 
-Run the project's existing checks for loading, archive reads, rendering, sound, input, saves and settings. Exercise the normal launcher as soon as the game runs and repeat the checks on the final build. Use disposable profiles to protect real saves.
+**One browser while building, one full round at the end.** During development check your work in Chromium only. Use another browser or device early only for something known to differ there, and only for that part. On the release build run everything once: Chromium, Firefox and WebKit, Android Chrome, each included desktop package and the website checks. Run independent checks side by side and speed readings alone. After a fix, repeat only the checks it can affect, and say which build each result belongs to. For a test-only assignment, do the full round once on the supplied build.
+
+Run the project's existing checks for loading, archive reads, rendering, sound, input, saves and settings. Exercise the normal launcher as soon as the game runs. Use disposable profiles to protect real saves.
 
 Play one representative level or activity to completion from a fresh start using real controls. Include a loss and retry where supported. Check pause, settings, resume, fullscreen and resize. Earn progress, save, exit and relaunch. Confirm that progress and settings survive. Briefly enter other easily reached levels, rooms and editions to check visuals, audio and input. Reserve exhaustive runs for an explicit request. This limit applies to playing levels. The screen comparison still covers every menu, dialog, result and ending.
 
@@ -251,11 +266,13 @@ Replay a short route from the same state with identical timed inputs at the orig
 
 Measure peak live allocations during the heaviest transition. Compare the peak with heap and allocator limits. Repeat the same activity several times in one session, measuring live bytes and media caches at the same idle point. Check that freed space gets reused. Report remaining headroom, growth and any uncertainty about reaching the ending.
 
+Estimate the speed on a slow phone without slowing the processor down. At normal speed and with a quiet computer, play a representative heavy scene at 800×360 CSS pixels, DPR 2 and native 1× scale. Read from the operating system how much processor time each thread of the page used and divide it by the pictures drawn, counting worker threads. **4 ms or less per picture on the busiest thread is enough**, because a processor eight times slower then still has time for 30 pictures a second. Above 4 ms, find the slow part. For builds, improve it and read again. The browser's CPU slowdown does not reach worker threads, so a game that runs in a worker seems unaffected by it. Photograph the measured scene. Report the figure as an estimate from this computer. It says nothing about a phone's graphics chip.
+
 Record the build, commands, route, inputs, expected and actual results, evidence and retests in `docs/functional-parity.md`. Distinguish completed playthroughs, brief checks and untested configurations. Keep any crash, hang, softlock or progression blocker open until its failing path passes.
 
 ## Verify the browser build on an independent host
 
-From a clean checkout, verify one complete static export on a separate origin. Document root and subdirectory hosting, HTTPS, MIME types, byte ranges, caching and required isolation headers. Check that all game files load from that deployment. Test fresh play, sound and save restoration in Chrome and Firefox and through Playwright in Chromium, Firefox and WebKit.
+From a clean checkout, verify one complete static export on a separate origin. Document root and subdirectory hosting, HTTPS, MIME types, byte ranges, caching and required isolation headers. Check that all game files load from that deployment. On the release build, test fresh play, sound and save restoration in Chrome and Firefox and through Playwright in Chromium, Firefox and WebKit.
 
 Use gzip where it speeds up startup or later loads. Check HTML, JavaScript, WebAssembly, CSS, JSON, SVG and game data loaded as whole files. Precompress at build time or use server compression. Document how to serve the normal URLs with an uncompressed fallback. Avoid double compression. Keep archives and media read by byte offset uncompressed over HTTP. See [A2 Racer 4’s server settings](https://github.com/NostalgiaRealm/A2-Racer-4/blob/main/tools/server-setup-website.sh) and [race loader](https://github.com/NostalgiaRealm/A2-Racer-4/blob/main/source/host/game-files.js).
 
@@ -267,7 +284,7 @@ For each asset policy, send signed-out GETs with identity and gzip accepted. A m
 
 Record URLs, ranges, statuses, headers and body comparisons. Include the same checks in the handoff for the public URLs after every separately authorized deployment or rollback, including the first release. Leave live verification pending until the public checks pass. Keep this assignment local.
 
-In Android Chrome on a virtual device, throttle CPU and network together. Compare cold and warm time to playable input and a representative scene change with and without gzip. Record requests, transferred bytes, decoding CPU time, peak memory and stalls. Separately verify a minimum of 30 FPS in sustained active play at 800×360 CSS pixels, DPR 2, 8× CPU slowdown and native 1× scale. Check the 1600×720 buffer, frame times, visuals, audio and game speed. Test uncapped rendering separately on a faster device.
+In Android Chrome on a virtual device, throttle CPU and network together. Compare cold and warm time to playable input and a representative scene change with and without gzip. Record requests, transferred bytes, decoding CPU time, peak memory and stalls. Check that the drawing buffer is 1600×720 at 800×360 CSS pixels and DPR 2. Test uncapped rendering separately on a faster device.
 
 Stage an upgrade from the previous release at the same HTTPS origin and paths. Simulate a first upgrade locally. Keep real disk caching. Compare a clean launch, a returning profile and an old tab with workers left running. Enter new areas, read partially cached media, save and reopen. Check validators, requested ranges, 206 lengths, full 200 responses and transferred bytes for mixed versions or unnecessary downloads.
 
@@ -281,11 +298,13 @@ Check whole files the same way: the WebAssembly program, lists, code tables and 
 
 Check that a clean checkout can produce personal builds for each desktop platform. Document tools, dependency versions, build commands, architectures, signing status and output paths. Keep personal builds independent of private signing keys and release services. Verify each package against the same game revision. Record filenames and SHA-256 checksums.
 
+The macOS apps can be made on Linux, without waiting for a hosted Mac. Let electron-builder make the unpacked Apple silicon and Intel apps, sign them ad hoc with [rcodesign](https://github.com/indygreg/apple-platform-rs), read the signatures and sealed files back, and pack each app in a zip that keeps the links inside its frameworks. Apple silicon starts nothing without a signature. Explain that the apps are not notarized and how a player allows them on first start. Say plainly when they were not started on a real Mac.
+
 Install or unpack each available package in a clean environment. Disconnect external networking and launch without the source tree, original media or previous settings. Check the first usable screen, input, sound, language switching, saves, exit and restart.
 
 Where the offline loader supports gzip, compare startup and scene changes with the current packaging. Use it when loading improves without extra stalls or excessive CPU and memory use.
 
-Test the actual Windows installer and portable package wherever offered, each in its own fresh Wine prefix. Repeat several cold launches and saved-profile restarts. Capture timestamped desktop screenshots on an isolated display before any click, keypress, focus change or resize. Confirm that the player can see the expected screen. Record startup times, Wine version, logs and GPU failures. Distinguish warnings from stalls.
+Test the actual Windows installer and portable package wherever offered, each in its own fresh Wine prefix. Two cold launches and one saved-profile restart per package are enough. Add more only after a failure or a blank window. Capture timestamped desktop screenshots on an isolated display before any click, keypress, focus change or resize. Confirm that the player can see the expected screen. Record startup times, Wine version, logs and GPU failures. Distinguish warnings from stalls.
 
 For blank windows, investigate first-frame presentation under Wine. Keep workarounds specific to the affected path and preserve sandboxing. After any fix, rebuild and repeat the launch and gameplay checks on the final files. Report Wine and native Windows results separately. Identify any platforms that still need a native launch test.
 

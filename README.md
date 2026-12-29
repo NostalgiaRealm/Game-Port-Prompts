@@ -36,6 +36,8 @@ You can also ask the agent to read the saved file and work through it as a check
 ## What the prompts cover
 
 - **Research and reuse.** Search alternate titles and existing ports, including Nostalgia Realm’s GitHub and GitLab projects. Check compatible tools, script readers and controls before writing replacements. [Reference projects](REFERENCES.md)
+- **Reusable work.** Every port keeps its general code, notes and tests apart from the game itself, so the next port starts further along. One small file with the game’s own steps serves all checks. [Rule](prompts/reuse.md)
+- **Less waiting for tests.** One browser during development, then one full round on the release build. After a fix, only the affected checks run again. Mac versions can be built on Linux. [Rule](prompts/testing.md)
 - **Forks, credit and licenses.** A port that builds on someone's project becomes a fork of it, names the authors clearly and ships the license text in the web version and every download. A project that states no license is reused with credit. [Research](prompts/research.md) · [Handoff](prompts/handoff.md)
 - **Original game behavior.** Use games and material you own or have permission to work with. Inventory supplied editions, recover the original program first, and prefer build-time translation to WebAssembly for native x86. Verify real gameplay early.
 - **Every screen compared.** Photograph the original first, then compare each menu, dialog, list and ending with the port, including a completed save. A [small script](SCREENS.md) fails when a screen is wrong or left out. It also compares what those screens do, such as speech, prizes, shop locks and the first save. You can use it for any port.
@@ -52,7 +54,7 @@ You can also ask the agent to read the saved file and work through it as a check
 - **Loading speed.** Use gzip where it helps startup or scene changes. Check compressed and uncompressed responses, measure the effect on slower devices and keep seeking in archives and video working.
 - **Busy web servers.** Some hosts refuse downloads for a while or cut them short. The game waits and tries again by itself, and the agent tests that with a local server that does both. [Rule](prompts/web.md)
 - **Website caching.** Check that missing assets and unsatisfiable ranges return 404 and 416 with `Cache-Control: no-store`. Verify gzip bodies, successful transfers and Nginx error handler inheritance on staging and after each authorized deployment.
-- **Evidence.** Finish one representative activity, save and relaunch, briefly check other reachable content, measure memory and mobile performance, and document differences. Record what you could actually verify.
+- **Evidence.** Finish one representative activity, save and relaunch, briefly check other reachable content, measure memory and processor time per picture, and document differences. Record what you could actually verify.
 - **Reproducible builds.** Document a clean checkout, self-hosting and offline desktop builds where selected. Exercise returning players, open tabs and Windows startup under Wine.
 - **Small fixes.** If you have already checked a small fix and ask the agent to release it, the prompt tells it to package and publish directly using that result. [Release rule](prompts/release.md)
 

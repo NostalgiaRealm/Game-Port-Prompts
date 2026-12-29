@@ -211,7 +211,9 @@ For 2D gameplay, keep fixed-aspect artwork proportional and hit areas aligned af
 
 ## Verify real play and memory use
 
-Run the project's existing checks for loading, archive reads, rendering, sound, input, saves and settings. Exercise the normal launcher as soon as the game runs and repeat the checks on the final build. Use disposable profiles to protect real saves.
+**One browser while building, one full round at the end.** During development check your work in Chromium only. Use another browser or device early only for something known to differ there, and only for that part. On the release build run everything once: Chromium, Firefox and WebKit, Android Chrome, each included desktop package and the website checks. Run independent checks side by side and speed readings alone. After a fix, repeat only the checks it can affect, and say which build each result belongs to. For a test-only assignment, do the full round once on the supplied build.
+
+Run the project's existing checks for loading, archive reads, rendering, sound, input, saves and settings. Exercise the normal launcher as soon as the game runs. Use disposable profiles to protect real saves.
 
 Play one representative level or activity to completion from a fresh start using real controls. Include a loss and retry where supported. Check pause, settings, resume, fullscreen and resize. Earn progress, save, exit and relaunch. Confirm that progress and settings survive. Briefly enter other easily reached levels, rooms and editions to check visuals, audio and input. Reserve exhaustive runs for an explicit request. This limit applies to playing levels. The screen comparison still covers every menu, dialog, result and ending.
 
@@ -219,11 +221,13 @@ Replay a short route from the same state with identical timed inputs at the orig
 
 Measure peak live allocations during the heaviest transition. Compare the peak with heap and allocator limits. Repeat the same activity several times in one session, measuring live bytes and media caches at the same idle point. Check that freed space gets reused. Report remaining headroom, growth and any uncertainty about reaching the ending.
 
+Estimate the speed on a slow phone without slowing the processor down. At normal speed and with a quiet computer, play a representative heavy scene at 800×360 CSS pixels, DPR 2 and native 1× scale. Read from the operating system how much processor time each thread of the page used and divide it by the pictures drawn, counting worker threads. **4 ms or less per picture on the busiest thread is enough**, because a processor eight times slower then still has time for 30 pictures a second. Above 4 ms, find the slow part. For builds, improve it and read again. The browser's CPU slowdown does not reach worker threads, so a game that runs in a worker seems unaffected by it. Photograph the measured scene. Report the figure as an estimate from this computer. It says nothing about a phone's graphics chip.
+
 Record the build, commands, route, inputs, expected and actual results, evidence and retests in `docs/functional-parity.md`. Distinguish completed playthroughs, brief checks and untested configurations. Keep any crash, hang, softlock or progression blocker open until its failing path passes.
 
 ## Verify the browser build on an independent host
 
-From a clean checkout, verify one complete static export on a separate origin. Document root and subdirectory hosting, HTTPS, MIME types, byte ranges, caching and required isolation headers. Check that all game files load from that deployment. Test fresh play, sound and save restoration in Chrome and Firefox and through Playwright in Chromium, Firefox and WebKit.
+From a clean checkout, verify one complete static export on a separate origin. Document root and subdirectory hosting, HTTPS, MIME types, byte ranges, caching and required isolation headers. Check that all game files load from that deployment. On the release build, test fresh play, sound and save restoration in Chrome and Firefox and through Playwright in Chromium, Firefox and WebKit.
 
 Use gzip where it speeds up startup or later loads. Check HTML, JavaScript, WebAssembly, CSS, JSON, SVG and game data loaded as whole files. Precompress at build time or use server compression. Document how to serve the normal URLs with an uncompressed fallback. Avoid double compression. Keep archives and media read by byte offset uncompressed over HTTP. See [A2 Racer 4’s server settings](https://github.com/NostalgiaRealm/A2-Racer-4/blob/main/tools/server-setup-website.sh) and [race loader](https://github.com/NostalgiaRealm/A2-Racer-4/blob/main/source/host/game-files.js).
 
@@ -235,7 +239,7 @@ For each asset policy, send signed-out GETs with identity and gzip accepted. A m
 
 Record URLs, ranges, statuses, headers and body comparisons. Include the same checks in the handoff for the public URLs after every separately authorized deployment or rollback, including the first release. Leave live verification pending until the public checks pass. Keep this assignment local.
 
-In Android Chrome on a virtual device, throttle CPU and network together. Compare cold and warm time to playable input and a representative scene change with and without gzip. Record requests, transferred bytes, decoding CPU time, peak memory and stalls. Separately verify a minimum of 30 FPS in sustained active play at 800×360 CSS pixels, DPR 2, 8× CPU slowdown and native 1× scale. Check the 1600×720 buffer, frame times, visuals, audio and game speed. Test uncapped rendering separately on a faster device.
+In Android Chrome on a virtual device, throttle CPU and network together. Compare cold and warm time to playable input and a representative scene change with and without gzip. Record requests, transferred bytes, decoding CPU time, peak memory and stalls. Check that the drawing buffer is 1600×720 at 800×360 CSS pixels and DPR 2. Test uncapped rendering separately on a faster device.
 
 Stage an upgrade from the previous release at the same HTTPS origin and paths. Simulate a first upgrade locally. Keep real disk caching. Compare a clean launch, a returning profile and an old tab with workers left running. Enter new areas, read partially cached media, save and reopen. Check validators, requested ranges, 206 lengths, full 200 responses and transferred bytes for mixed versions or unnecessary downloads.
 
